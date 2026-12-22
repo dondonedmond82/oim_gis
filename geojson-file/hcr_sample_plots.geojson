@@ -1,0 +1,619 @@
+{
+ "type": "FeatureCollection",
+ "name": "hcr_sample_plots",
+ "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-001",
+    "example_project": "UNHCR",
+    "land_use": "Woodlot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.53055,
+       5.880913
+      ],
+      [
+       15.529454,
+       5.881119
+      ],
+      [
+       15.528621,
+       5.880999
+      ],
+      [
+       15.528126,
+       5.880175
+      ],
+      [
+       15.528513,
+       5.879145
+      ],
+      [
+       15.5297,
+       5.878791
+      ],
+      [
+       15.530491,
+       5.879727
+      ],
+      [
+       15.53055,
+       5.880913
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-002",
+    "example_project": "UNHCR",
+    "land_use": "Farming plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.538373,
+       5.881454
+      ],
+      [
+       15.537505,
+       5.881719
+      ],
+      [
+       15.536842,
+       5.881303
+      ],
+      [
+       15.535937,
+       5.880436
+      ],
+      [
+       15.536843,
+       5.879464
+      ],
+      [
+       15.538071,
+       5.879528
+      ],
+      [
+       15.538645,
+       5.880491
+      ],
+      [
+       15.538373,
+       5.881454
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-003",
+    "example_project": "UNHCR",
+    "land_use": "Fuelwood area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.545045,
+       5.879936
+      ],
+      [
+       15.544285,
+       5.880638
+      ],
+      [
+       15.543524,
+       5.880054
+      ],
+      [
+       15.54263,
+       5.879455
+      ],
+      [
+       15.542987,
+       5.878193
+      ],
+      [
+       15.544241,
+       5.878355
+      ],
+      [
+       15.544822,
+       5.879041
+      ],
+      [
+       15.545045,
+       5.879936
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-004",
+    "example_project": "UNHCR",
+    "land_use": "Protected tree cover",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.552433,
+       5.880353
+      ],
+      [
+       15.551628,
+       5.880988
+      ],
+      [
+       15.550918,
+       5.880982
+      ],
+      [
+       15.550299,
+       5.88099
+      ],
+      [
+       15.549864,
+       5.880465
+      ],
+      [
+       15.550095,
+       5.879846
+      ],
+      [
+       15.55028,
+       5.878955
+      ],
+      [
+       15.551321,
+       5.878507
+      ],
+      [
+       15.552125,
+       5.879328
+      ],
+      [
+       15.552433,
+       5.880353
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-005",
+    "example_project": "UNHCR",
+    "land_use": "Woodlot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.530698,
+       5.887188
+      ],
+      [
+       15.530222,
+       5.888143
+      ],
+      [
+       15.529055,
+       5.888356
+      ],
+      [
+       15.528493,
+       5.887346
+      ],
+      [
+       15.528611,
+       5.886542
+      ],
+      [
+       15.528856,
+       5.88594
+      ],
+      [
+       15.529462,
+       5.885709
+      ],
+      [
+       15.530317,
+       5.885537
+      ],
+      [
+       15.53079,
+       5.886308
+      ],
+      [
+       15.530698,
+       5.887188
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-006",
+    "example_project": "UNHCR",
+    "land_use": "Farming plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.537367,
+       5.888132
+      ],
+      [
+       15.536953,
+       5.889288
+      ],
+      [
+       15.535625,
+       5.889265
+      ],
+      [
+       15.535496,
+       5.887997
+      ],
+      [
+       15.535611,
+       5.88736
+      ],
+      [
+       15.535729,
+       5.886142
+      ],
+      [
+       15.536998,
+       5.886145
+      ],
+      [
+       15.537371,
+       5.887267
+      ],
+      [
+       15.537367,
+       5.888132
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-007",
+    "example_project": "UNHCR",
+    "land_use": "Fuelwood area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.54468,
+       5.887596
+      ],
+      [
+       15.544172,
+       5.888635
+      ],
+      [
+       15.543129,
+       5.888232
+      ],
+      [
+       15.542391,
+       5.887663
+      ],
+      [
+       15.542822,
+       5.886857
+      ],
+      [
+       15.543469,
+       5.886142
+      ],
+      [
+       15.544234,
+       5.88675
+      ],
+      [
+       15.54468,
+       5.887596
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-008",
+    "example_project": "UNHCR",
+    "land_use": "Protected tree cover",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.551707,
+       5.886939
+      ],
+      [
+       15.550541,
+       5.887372
+      ],
+      [
+       15.549839,
+       5.887726
+      ],
+      [
+       15.549226,
+       5.887114
+      ],
+      [
+       15.549149,
+       5.886154
+      ],
+      [
+       15.549979,
+       5.885272
+      ],
+      [
+       15.550984,
+       5.885942
+      ],
+      [
+       15.551707,
+       5.886939
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-009",
+    "example_project": "UNHCR",
+    "land_use": "Woodlot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.531278,
+       5.894685
+      ],
+      [
+       15.53132,
+       5.895906
+      ],
+      [
+       15.529991,
+       5.896193
+      ],
+      [
+       15.529163,
+       5.895219
+      ],
+      [
+       15.529544,
+       5.894248
+      ],
+      [
+       15.530065,
+       5.893184
+      ],
+      [
+       15.531001,
+       5.893909
+      ],
+      [
+       15.531278,
+       5.894685
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-010",
+    "example_project": "UNHCR",
+    "land_use": "Farming plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.539258,
+       5.895483
+      ],
+      [
+       15.53856,
+       5.896367
+      ],
+      [
+       15.537464,
+       5.896176
+      ],
+      [
+       15.537169,
+       5.895256
+      ],
+      [
+       15.536909,
+       5.894673
+      ],
+      [
+       15.537097,
+       5.893952
+      ],
+      [
+       15.537832,
+       5.893887
+      ],
+      [
+       15.538583,
+       5.893852
+      ],
+      [
+       15.539574,
+       5.894391
+      ],
+      [
+       15.539258,
+       5.895483
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-011",
+    "example_project": "UNHCR",
+    "land_use": "Fuelwood area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.544432,
+       5.894075
+      ],
+      [
+       15.543239,
+       5.894921
+      ],
+      [
+       15.542542,
+       5.893688
+      ],
+      [
+       15.542251,
+       5.892353
+      ],
+      [
+       15.543689,
+       5.891833
+      ],
+      [
+       15.545009,
+       5.892706
+      ],
+      [
+       15.544432,
+       5.894075
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "HCR-012",
+    "example_project": "UNHCR",
+    "land_use": "Protected tree cover",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.551591,
+       5.893557
+      ],
+      [
+       15.55072,
+       5.894351
+      ],
+      [
+       15.549606,
+       5.894802
+      ],
+      [
+       15.54938,
+       5.893628
+      ],
+      [
+       15.548827,
+       5.892546
+      ],
+      [
+       15.549988,
+       5.892086
+      ],
+      [
+       15.550989,
+       5.892526
+      ],
+      [
+       15.551591,
+       5.893557
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

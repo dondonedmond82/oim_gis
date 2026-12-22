@@ -1,0 +1,631 @@
+{
+ "type": "FeatureCollection",
+ "name": "oim_sample_plots",
+ "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-001",
+    "example_project": "IOM",
+    "land_use": "Tree planting area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.721373,
+       4.199855
+      ],
+      [
+       15.720525,
+       4.200206
+      ],
+      [
+       15.71984,
+       4.200229
+      ],
+      [
+       15.719285,
+       4.19978
+      ],
+      [
+       15.718927,
+       4.198915
+      ],
+      [
+       15.7198,
+       4.198575
+      ],
+      [
+       15.720727,
+       4.19792
+      ],
+      [
+       15.72086,
+       4.199079
+      ],
+      [
+       15.721373,
+       4.199855
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-002",
+    "example_project": "IOM",
+    "land_use": "Community garden",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.727778,
+       4.199389
+      ],
+      [
+       15.726929,
+       4.199914
+      ],
+      [
+       15.726175,
+       4.200574
+      ],
+      [
+       15.725517,
+       4.199818
+      ],
+      [
+       15.725639,
+       4.199064
+      ],
+      [
+       15.725722,
+       4.198275
+      ],
+      [
+       15.72652,
+       4.198297
+      ],
+      [
+       15.727423,
+       4.198414
+      ],
+      [
+       15.727778,
+       4.199389
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-003",
+    "example_project": "IOM",
+    "land_use": "Fuelwood area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.735242,
+       4.199975
+      ],
+      [
+       15.734744,
+       4.200618
+      ],
+      [
+       15.733925,
+       4.20067
+      ],
+      [
+       15.733092,
+       4.200253
+      ],
+      [
+       15.733578,
+       4.199442
+      ],
+      [
+       15.733738,
+       4.198663
+      ],
+      [
+       15.73461,
+       4.198532
+      ],
+      [
+       15.735149,
+       4.199194
+      ],
+      [
+       15.735242,
+       4.199975
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-004",
+    "example_project": "IOM",
+    "land_use": "Restored land",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.741427,
+       4.200799
+      ],
+      [
+       15.740435,
+       4.201947
+      ],
+      [
+       15.739264,
+       4.201169
+      ],
+      [
+       15.739129,
+       4.200152
+      ],
+      [
+       15.739702,
+       4.199065
+      ],
+      [
+       15.740806,
+       4.199666
+      ],
+      [
+       15.741427,
+       4.200799
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-005",
+    "example_project": "IOM",
+    "land_use": "Tree planting area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.722431,
+       4.207825
+      ],
+      [
+       15.721778,
+       4.208499
+      ],
+      [
+       15.721068,
+       4.209135
+      ],
+      [
+       15.720467,
+       4.208349
+      ],
+      [
+       15.719836,
+       4.207928
+      ],
+      [
+       15.719654,
+       4.20699
+      ],
+      [
+       15.720364,
+       4.206226
+      ],
+      [
+       15.721199,
+       4.206929
+      ],
+      [
+       15.721999,
+       4.206987
+      ],
+      [
+       15.722431,
+       4.207825
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-006",
+    "example_project": "IOM",
+    "land_use": "Community garden",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.727741,
+       4.20785
+      ],
+      [
+       15.727447,
+       4.208685
+      ],
+      [
+       15.72651,
+       4.208685
+      ],
+      [
+       15.72579,
+       4.208041
+      ],
+      [
+       15.725695,
+       4.207073
+      ],
+      [
+       15.726577,
+       4.20674
+      ],
+      [
+       15.727122,
+       4.206545
+      ],
+      [
+       15.728042,
+       4.20638
+      ],
+      [
+       15.728424,
+       4.207251
+      ],
+      [
+       15.727741,
+       4.20785
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-007",
+    "example_project": "IOM",
+    "land_use": "Fuelwood area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.735618,
+       4.206954
+      ],
+      [
+       15.735339,
+       4.207702
+      ],
+      [
+       15.734481,
+       4.207885
+      ],
+      [
+       15.734084,
+       4.20717
+      ],
+      [
+       15.733749,
+       4.206297
+      ],
+      [
+       15.734544,
+       4.205313
+      ],
+      [
+       15.735543,
+       4.206073
+      ],
+      [
+       15.735618,
+       4.206954
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-008",
+    "example_project": "IOM",
+    "land_use": "Restored land",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.741925,
+       4.207468
+      ],
+      [
+       15.740991,
+       4.208057
+      ],
+      [
+       15.740322,
+       4.20824
+      ],
+      [
+       15.73978,
+       4.207883
+      ],
+      [
+       15.738806,
+       4.207246
+      ],
+      [
+       15.739395,
+       4.206216
+      ],
+      [
+       15.740455,
+       4.206373
+      ],
+      [
+       15.740979,
+       4.206843
+      ],
+      [
+       15.741925,
+       4.207468
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-009",
+    "example_project": "IOM",
+    "land_use": "Tree planting area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.721362,
+       4.214791
+      ],
+      [
+       15.720916,
+       4.215868
+      ],
+      [
+       15.719645,
+       4.215883
+      ],
+      [
+       15.719567,
+       4.214764
+      ],
+      [
+       15.719818,
+       4.213899
+      ],
+      [
+       15.721031,
+       4.213563
+      ],
+      [
+       15.721362,
+       4.214791
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-010",
+    "example_project": "IOM",
+    "land_use": "Community garden",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.728433,
+       4.213792
+      ],
+      [
+       15.727422,
+       4.214223
+      ],
+      [
+       15.726602,
+       4.214658
+      ],
+      [
+       15.725639,
+       4.214143
+      ],
+      [
+       15.725918,
+       4.213116
+      ],
+      [
+       15.726569,
+       4.212743
+      ],
+      [
+       15.727176,
+       4.212524
+      ],
+      [
+       15.727601,
+       4.213012
+      ],
+      [
+       15.728433,
+       4.213792
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-011",
+    "example_project": "IOM",
+    "land_use": "Fuelwood area",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.734014,
+       4.21331
+      ],
+      [
+       15.734235,
+       4.214378
+      ],
+      [
+       15.733212,
+       4.214119
+      ],
+      [
+       15.73229,
+       4.214071
+      ],
+      [
+       15.731862,
+       4.213104
+      ],
+      [
+       15.732557,
+       4.212345
+      ],
+      [
+       15.733417,
+       4.211983
+      ],
+      [
+       15.733981,
+       4.212676
+      ],
+      [
+       15.734014,
+       4.21331
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "OIM-012",
+    "example_project": "IOM",
+    "land_use": "Restored land",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       15.742091,
+       4.214801
+      ],
+      [
+       15.741148,
+       4.214999
+      ],
+      [
+       15.740364,
+       4.215054
+      ],
+      [
+       15.739843,
+       4.214392
+      ],
+      [
+       15.740083,
+       4.213623
+      ],
+      [
+       15.740731,
+       4.213399
+      ],
+      [
+       15.741294,
+       4.21347
+      ],
+      [
+       15.742459,
+       4.213711
+      ],
+      [
+       15.742091,
+       4.214801
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

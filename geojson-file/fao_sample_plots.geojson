@@ -1,0 +1,627 @@
+{
+ "type": "FeatureCollection",
+ "name": "fao_sample_plots",
+ "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-001",
+    "example_project": "FAO",
+    "land_use": "Coffee plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.930666,
+       3.820919
+      ],
+      [
+       17.929346,
+       3.821286
+      ],
+      [
+       17.927945,
+       3.821074
+      ],
+      [
+       17.92783,
+       3.819637
+      ],
+      [
+       17.928827,
+       3.819037
+      ],
+      [
+       17.929849,
+       3.818624
+      ],
+      [
+       17.930211,
+       3.819661
+      ],
+      [
+       17.930666,
+       3.820919
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-002",
+    "example_project": "FAO",
+    "land_use": "Cocoa plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.939659,
+       3.821221
+      ],
+      [
+       17.938996,
+       3.822528
+      ],
+      [
+       17.937515,
+       3.822819
+      ],
+      [
+       17.936998,
+       3.821494
+      ],
+      [
+       17.936014,
+       3.820556
+      ],
+      [
+       17.937123,
+       3.819819
+      ],
+      [
+       17.938108,
+       3.819565
+      ],
+      [
+       17.939362,
+       3.81986
+      ],
+      [
+       17.939659,
+       3.821221
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-003",
+    "example_project": "FAO",
+    "land_use": "Agroforestry plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.945174,
+       3.821092
+      ],
+      [
+       17.94389,
+       3.820995
+      ],
+      [
+       17.942757,
+       3.821148
+      ],
+      [
+       17.942773,
+       3.820003
+      ],
+      [
+       17.943118,
+       3.819333
+      ],
+      [
+       17.943703,
+       3.818591
+      ],
+      [
+       17.944944,
+       3.818592
+      ],
+      [
+       17.945324,
+       3.819804
+      ],
+      [
+       17.945174,
+       3.821092
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-004",
+    "example_project": "FAO",
+    "land_use": "Community forest",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.951532,
+       3.822043
+      ],
+      [
+       17.950009,
+       3.82256
+      ],
+      [
+       17.949206,
+       3.82129
+      ],
+      [
+       17.948938,
+       3.820033
+      ],
+      [
+       17.949955,
+       3.819004
+      ],
+      [
+       17.950962,
+       3.819918
+      ],
+      [
+       17.951557,
+       3.820651
+      ],
+      [
+       17.951532,
+       3.822043
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-005",
+    "example_project": "FAO",
+    "land_use": "Coffee plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.931328,
+       3.828513
+      ],
+      [
+       17.930636,
+       3.829458
+      ],
+      [
+       17.929466,
+       3.829139
+      ],
+      [
+       17.928357,
+       3.828324
+      ],
+      [
+       17.928526,
+       3.826827
+      ],
+      [
+       17.929914,
+       3.826555
+      ],
+      [
+       17.930737,
+       3.827027
+      ],
+      [
+       17.931219,
+       3.827613
+      ],
+      [
+       17.931328,
+       3.828513
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-006",
+    "example_project": "FAO",
+    "land_use": "Cocoa plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.937976,
+       3.828179
+      ],
+      [
+       17.936453,
+       3.828549
+      ],
+      [
+       17.935147,
+       3.827833
+      ],
+      [
+       17.935205,
+       3.82642
+      ],
+      [
+       17.93609,
+       3.825519
+      ],
+      [
+       17.937387,
+       3.825544
+      ],
+      [
+       17.937652,
+       3.826724
+      ],
+      [
+       17.937976,
+       3.828179
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-007",
+    "example_project": "FAO",
+    "land_use": "Agroforestry plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.945553,
+       3.827782
+      ],
+      [
+       17.945325,
+       3.829074
+      ],
+      [
+       17.943896,
+       3.82935
+      ],
+      [
+       17.94273,
+       3.828408
+      ],
+      [
+       17.942704,
+       3.826827
+      ],
+      [
+       17.944025,
+       3.825877
+      ],
+      [
+       17.945328,
+       3.826614
+      ],
+      [
+       17.945553,
+       3.827782
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-008",
+    "example_project": "FAO",
+    "land_use": "Community forest",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.951315,
+       3.827845
+      ],
+      [
+       17.950945,
+       3.828497
+      ],
+      [
+       17.950145,
+       3.828683
+      ],
+      [
+       17.949153,
+       3.828347
+      ],
+      [
+       17.948799,
+       3.82717
+      ],
+      [
+       17.949868,
+       3.82663
+      ],
+      [
+       17.950777,
+       3.826325
+      ],
+      [
+       17.952105,
+       3.826644
+      ],
+      [
+       17.951315,
+       3.827845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-009",
+    "example_project": "FAO",
+    "land_use": "Coffee plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.93055,
+       3.834999
+      ],
+      [
+       17.930105,
+       3.835783
+      ],
+      [
+       17.929362,
+       3.835274
+      ],
+      [
+       17.928489,
+       3.834973
+      ],
+      [
+       17.92815,
+       3.833909
+      ],
+      [
+       17.928726,
+       3.832746
+      ],
+      [
+       17.930049,
+       3.832515
+      ],
+      [
+       17.930591,
+       3.8337
+      ],
+      [
+       17.930743,
+       3.834383
+      ],
+      [
+       17.93055,
+       3.834999
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-010",
+    "example_project": "FAO",
+    "land_use": "Cocoa plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.938361,
+       3.833282
+      ],
+      [
+       17.937321,
+       3.834178
+      ],
+      [
+       17.936345,
+       3.834673
+      ],
+      [
+       17.935367,
+       3.834131
+      ],
+      [
+       17.935147,
+       3.833113
+      ],
+      [
+       17.935487,
+       3.83214
+      ],
+      [
+       17.936482,
+       3.832068
+      ],
+      [
+       17.937566,
+       3.832152
+      ],
+      [
+       17.938361,
+       3.833282
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-011",
+    "example_project": "FAO",
+    "land_use": "Agroforestry plot",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.944228,
+       3.833958
+      ],
+      [
+       17.943362,
+       3.835286
+      ],
+      [
+       17.942517,
+       3.833969
+      ],
+      [
+       17.9416,
+       3.832713
+      ],
+      [
+       17.942825,
+       3.831587
+      ],
+      [
+       17.944408,
+       3.831705
+      ],
+      [
+       17.944495,
+       3.833137
+      ],
+      [
+       17.944228,
+       3.833958
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "FAO-012",
+    "example_project": "FAO",
+    "land_use": "Community forest",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not produced, supplied or approved by FAO, IOM or UNHCR."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.952231,
+       3.833099
+      ],
+      [
+       17.95112,
+       3.833762
+      ],
+      [
+       17.950453,
+       3.834023
+      ],
+      [
+       17.949176,
+       3.834368
+      ],
+      [
+       17.949231,
+       3.833092
+      ],
+      [
+       17.949508,
+       3.832143
+      ],
+      [
+       17.950459,
+       3.831476
+      ],
+      [
+       17.951264,
+       3.832289
+      ],
+      [
+       17.952231,
+       3.833099
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
