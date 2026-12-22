@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>OIM GIS RCA</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OIM GIS <span>RCA</span></h1>
+  <select id="project"></select>
+  <button id="new-project" data-t="newProject"></button>
+  <button id="lang" class="quiet"></button>
+</header>
+<p id="demo" class="banner" hidden data-t="demo"></p>
+<main>
+  <aside>
+    <section id="actions" hidden>
+      <label class="button"><span data-t="addPlots"></span><input id="file" type="file" accept=".geojson,.json"></label>
+      <button id="analyse" class="primary" data-t="analyse"></button>
+      <p id="message" role="status"></p>
+    </section>
+    <section id="summary" hidden>
+      <table>
+        <thead><tr><th data-t="result"></th><th data-t="plots"></th><th>ha</th></tr></thead>
+        <tbody id="risks"></tbody>
+      </table>
+      <p id="agreement"></p>
+      <p><a id="csv" data-t="csv"></a> <a id="geojson" data-t="geojson"></a></p>
+    </section>
+    <section id="list-section" hidden>
+      <h2 id="list-title"></h2>
+      <ul id="list"></ul>
+    </section>
+    <p id="empty" data-t="empty"></p>
+  </aside>
+  <div id="map"></div>
+  <section id="detail" hidden></section>
+</main>
+<dialog id="project-dialog">
+  <form method="dialog">
+    <h2 data-t="newProject"></h2>
+    <label><span data-t="name"></span><input id="name" maxlength="200" required></label>
+    <label><span data-t="commodity"></span><select id="commodity"></select></label>
+    <div class="row"><button value="ok" class="primary" data-t="create"></button><button value="cancel" formnovalidate data-t="cancel"></button></div>
+  </form>
+</dialog>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

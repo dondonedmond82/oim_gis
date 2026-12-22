@@ -1,0 +1,42 @@
+const TEXT = {
+  fr: {
+    newProject: 'Nouveau projet', addPlots: 'Ajouter des parcelles (GeoJSON)', analyse: "Lancer l'analyse Whisp",
+    demo: 'MODE DÉMO : les résultats affichés sont inventés. Ajoutez une clé API Whisp pour obtenir de vrais résultats.',
+    result: 'Risque', plots: 'Parcelles', csv: 'Exporter en CSV', geojson: 'Exporter en GeoJSON', name: 'Nom', commodity: 'Produit',
+    create: 'Créer', cancel: 'Annuler', empty: 'Créez un projet, ajoutez vos parcelles, puis lancez une analyse.',
+    high: 'Élevé', low: 'Faible', more_info_needed: "Plus d'informations requises", not_analysed: 'Non analysée',
+    toReview: 'À vérifier en priorité', nothing: 'Aucune parcelle à vérifier', running: 'Analyse en cours…', done: 'Cycle {0} terminé.', failed: 'Échec du cycle {0} : {1}',
+    imported: '{0} ajoutée(s), {1} déjà présente(s), {2} rejetée(s).', area: 'Surface', cycle: 'Évolution',
+    worse: 'Risque en hausse', better: 'Risque en baisse', same: 'Inchangé', new: 'Première analyse', earthmap: 'Ouvrir ce lieu dans Whisp Earthmap',
+    review: 'Vérification (imagerie ou terrain)', forest_loss: 'Perte de forêt après 2020', no_forest_loss: 'Pas de perte de forêt après 2020', unclear: 'Impossible à dire',
+    interpreter: 'Vérifié par', note: 'Remarque', save: 'Enregistrer', lastReview: 'Dernière vérification : {0}, par {1}',
+    Ind_01_treecover: 'Couvert arboré en 2020', Ind_02_commodities: 'Agriculture en 2020', Ind_03_disturbance_before_2020: "Perturbation jusqu'à fin 2020", Ind_04_disturbance_after_2020: 'Perturbation depuis 2021',
+    yes: 'Oui', no: 'Non', agree: 'Accord avec les vérifications', agreeHigh: 'Risque élevé confirmé : {0} sur {1} ({2})', agreeLow: 'Risque faible confirmé : {0} sur {1} ({2})', ci: 'IC 95 % : {0} à {1} %',
+    satellite: 'Satellite', streets: 'Carte', badFile: "Ce fichier n'est pas un GeoJSON lisible.", close: 'Fermer',
+    coffee: 'Café', cocoa: 'Cacao', oil_palm: 'Palmier à huile', rubber: 'Hévéa', soy: 'Soja', timber: 'Bois',
+    missing_plot_code: 'Code absent, code attribué', unsupported_geometry: 'Géométrie non prise en charge', unreadable_geometry: 'Géométrie illisible', empty_geometry: 'Géométrie vide',
+    not_wgs84_degrees: 'Coordonnées hors WGS84 (degrés)', invalid_geometry: 'Géométrie invalide', geometry_repaired: 'Contour croisé, réparé', coordinates_swapped: 'Latitude et longitude inversées',
+    outside_country_box: 'Hors de la zone RCA', point_only: 'Point seul, sans contour', very_small: 'Très petite surface', very_large: 'Très grande surface', multipart: 'Plusieurs parties', duplicate_plot_code: 'Code en double', overlap: 'Chevauche {0}',
+    run_in_progress: 'Une analyse est déjà en cours.', no_plots: "Ajoutez d'abord des parcelles.", geo_service_unavailable: 'Le service géospatial ne répond pas.'
+  },
+  en: {
+    newProject: 'New project', addPlots: 'Add plots (GeoJSON)', analyse: 'Run Whisp analysis',
+    demo: 'DEMO MODE: the results shown are invented. Add a Whisp API key to get real ones.',
+    result: 'Risk', plots: 'Plots', csv: 'Export CSV', geojson: 'Export GeoJSON', name: 'Name', commodity: 'Commodity',
+    create: 'Create', cancel: 'Cancel', empty: 'Create a project, add your plots, then run an analysis.',
+    high: 'High', low: 'Low', more_info_needed: 'More info needed', not_analysed: 'Not analysed',
+    toReview: 'Check these first', nothing: 'No plots to check', running: 'Analysis running…', done: 'Cycle {0} finished.', failed: 'Cycle {0} failed: {1}',
+    imported: '{0} added, {1} already present, {2} rejected.', area: 'Area', cycle: 'Change',
+    worse: 'Risk went up', better: 'Risk went down', same: 'Unchanged', new: 'First analysis', earthmap: 'Open this place in Whisp Earthmap',
+    review: 'Check (imagery or field)', forest_loss: 'Forest loss after 2020', no_forest_loss: 'No forest loss after 2020', unclear: 'Cannot tell',
+    interpreter: 'Checked by', note: 'Note', save: 'Save', lastReview: 'Last check: {0}, by {1}',
+    Ind_01_treecover: 'Tree cover in 2020', Ind_02_commodities: 'Agriculture in 2020', Ind_03_disturbance_before_2020: 'Disturbance up to end 2020', Ind_04_disturbance_after_2020: 'Disturbance since 2021',
+    yes: 'Yes', no: 'No', agree: 'Agreement with checks', agreeHigh: 'High risk confirmed: {0} of {1} ({2})', agreeLow: 'Low risk confirmed: {0} of {1} ({2})', ci: '95% CI: {0} to {1}%',
+    satellite: 'Satellite', streets: 'Map', badFile: 'This file is not readable GeoJSON.', close: 'Close',
+    coffee: 'Coffee', cocoa: 'Cocoa', oil_palm: 'Oil palm', rubber: 'Rubber', soy: 'Soy', timber: 'Timber',
+    missing_plot_code: 'No code, one was assigned', unsupported_geometry: 'Unsupported geometry', unreadable_geometry: 'Unreadable geometry', empty_geometry: 'Empty geometry',
+    not_wgs84_degrees: 'Coordinates are not WGS84 degrees', invalid_geometry: 'Invalid geometry', geometry_repaired: 'Crossed outline, repaired', coordinates_swapped: 'Latitude and longitude swapped',
+    outside_country_box: 'Outside the CAR area', point_only: 'Point only, no outline', very_small: 'Very small area', very_large: 'Very large area', multipart: 'Several parts', duplicate_plot_code: 'Duplicate code', overlap: 'Overlaps {0}',
+    run_in_progress: 'An analysis is already running.', no_plots: 'Add plots first.', geo_service_unavailable: 'The geo-service is not answering.'
+  }
+};

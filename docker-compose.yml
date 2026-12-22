@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: oimgis
+      POSTGRES_USER: oimgis
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-oimgis}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/20-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U oimgis -d oimgis"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  geo:
+    build: geo-service
+    environment:
+      WHISP_API_KEY: ${WHISP_API_KEY:-}
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: platform-api/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/oimgis
+      DB_PASSWORD: ${DB_PASSWORD:-oimgis}
+      GEO_URL: http://geo:8001
+    ports:
+      # Only this computer can connect. There is no login yet: do not open it to a network.
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db: { condition: service_healthy }
+      geo: { condition: service_started }
+    restart: unless-stopped
+
+volumes:
+  data:
