@@ -6,7 +6,7 @@ const STATUS_LOOK = {
   draft: { color: '#8a9590', dash: '2 5' }, blocked: { color: '#c2331f', dash: null }, checked: { color: '#257de0', dash: '8 4' },
   rejected: { color: '#8e5bb5', dash: '3 6' }, validated: { color: '#d99a1c', dash: '10 4 2 4' }, exported: { color: '#2f7d4f', dash: null }
 };
-const dash = { data: null, sort: ['code', -1], map: null, layer: null, dots: null, only: '' };
+const dash = { data: null, sort: ['code', -1], map: null, layer: null, dots: null, only: '', needFit: false };
 const shortDay = iso => iso ? new Date(iso).toLocaleDateString(state.lang, { dateStyle: 'medium' }) : '–';
 
 async function loadDash() {
@@ -62,9 +62,9 @@ function dashHist(h) {
 }
 
 function dashBox(boxes) {
-  draw('tbox', boxes.length ? frame({
+  draw('tbox', boxes.length ? width => frame({
     tooltip: { confine: true, formatter: p => p.seriesType === 'scatter' ? tip(p.name, `${t('outlier')} : ${short(p.value[1], 0)} kg/ha`) : tip(p.name, ...['max', 'q3', 'median', 'q1', 'min'].map((k, i) => `${t(k)} : ${short(boxes[p.dataIndex].box[4 - i], 0)} kg/ha`)) },
-    grid: { left: 64, right: 18, top: 34, bottom: 92 }, xAxis: xAxis('', { type: 'category', data: boxes.map(b => b.code), splitLine: { show: false }, axisLabel: { color: MUTED, rotate: boxes.length > 4 ? 40 : 0 } }), yAxis: yAxis('kg/ha', valueAxis),
+    grid: { left: 64, right: 18, top: 34, bottom: 92 }, xAxis: xAxis('', { type: 'category', data: boxes.map(b => b.code), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, rotate: (width - 82) / boxes.length < 100 ? 40 : 0 } }), yAxis: yAxis('kg/ha', valueAxis),
     series: [{ type: 'boxplot', boxWidth: [8, 40], itemStyle: { color: BLUE + '40', borderColor: BLUE, borderWidth: 2 }, data: boxes.map(b => b.box) }, { type: 'scatter', symbolSize: 9, itemStyle: { color: '#c2331f' }, data: boxes.flatMap((b, i) => b.outliers.map(v => [i, v])) }]
   }) : null, [t('lotWord'), t('plots'), ...['min', 'q1', 'median', 'q3', 'max'].map(k => t(k))], boxes.map(b => [b.code, b.n, ...b.box]), t('boxLotNote'));
   explain('tbox', INSIGHTS.tbox(boxes, { ...wording, n: v => number(v, 0) }));
@@ -131,7 +131,6 @@ function dashMap(fit) {
     dash.map = L.map('trace-map').setView([6.6, 20.9], 6);
     L.tileLayer(esri._url, { maxZoom: 19, attribution: esri.options.attribution }).addTo(dash.map);
   }
-  dash.map.invalidateSize();
   const chosen = lots.some(l => l.id === dash.only) ? dash.only : '';
   $('map-lot').replaceChildren(el('option', { value: '', textContent: t('allLots') }), ...lots.map(l => el('option', { value: l.id, textContent: l.code }))); $('map-lot').value = chosen;
   const byId = new Map(lots.map(l => [l.id, l])), latest = new Map(), names = new Map();
@@ -154,7 +153,15 @@ function dashMap(fit) {
   $('map-key').replaceChildren(...shownStates.map(s => { const k = el('span', { className: 'key' }); k.style.setProperty('--c', STATUS_LOOK[s].color); return el('span', {}, k, t(`s_${s}`)); }), el('span', { className: 'muted', textContent: t('whiteOutline') }));
   const used = state.plots.filter(f => latest.has(f.id));
   explain('tmap', INSIGHTS.tmap(lots, supplies, state.plots.length, chosen, wording));
-  if (fit && used.length) dash.map.fitBounds(L.geoJSON(used).getBounds(), { padding: [30, 30], maxZoom: 16 });
+  dash.used = used; dash.needFit ||= !!fit;
+  refitMap();
+}
+/** A map in a closed tab has no size: it is framed when its tab opens. */
+function refitMap() {
+  if (!dash.map || !$('trace-map').clientWidth) return;
+  dash.map.invalidateSize();
+  if (dash.needFit && dash.used.length) dash.map.fitBounds(L.geoJSON(dash.used).getBounds(), { padding: [30, 30], maxZoom: 16 });
+  dash.needFit = false;
 }
 $('map-lot').onchange = () => { dash.only = $('map-lot').value; dashMap(true); };
-new ResizeObserver(() => { if (!$('dash').hidden && dash.data) { for (const [k, c] of Object.entries(analysis.charts)) if (k.startsWith('t')) c.resize(); dash.map?.invalidateSize(); } }).observe($('dash'));
+new ResizeObserver(() => { if (!$('dash').hidden && dash.data) refit(); }).observe($('dash'));

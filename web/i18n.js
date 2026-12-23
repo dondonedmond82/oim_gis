@@ -719,7 +719,7 @@ Object.assign(TEXT.en, {
   "demoShort": "DEMO, invented results"
 });
 
-// Summaries beside the charts (insights.js)
+// Descriptions of the charts (insights.js)
 Object.assign(TEXT.fr, {
   "i_pie_none": "Aucune des {0} parcelles n’est encore analysée.",
   "i_pie_top": "Le niveau le plus fréquent est « {0} » : {1} parcelles sur {2} ({3}).",
@@ -859,3 +859,27 @@ Object.assign(TEXT.en, {
 
 TEXT.fr.under1 = 'moins de 1';
 TEXT.en.under1 = 'under 1';
+
+// Tabs of the Analysis page and the dashboard (tabs.js)
+Object.assign(TEXT.fr, {
+  "tab_analysis_overview": "Vue d’ensemble",
+  "tab_analysis_cycles": "Évolution",
+  "tab_analysis_variables": "Variables",
+  "tab_analysis_links": "Relations et groupes",
+  "tab_dash_status": "Statut et constats",
+  "tab_dash_time": "Dans le temps",
+  "tab_dash_weight": "Poids et rendement",
+  "tab_dash_places": "Parcelles et carte",
+  "tab_dash_lots": "Tous les lots"
+});
+Object.assign(TEXT.en, {
+  "tab_analysis_overview": "Overview",
+  "tab_analysis_cycles": "Change over time",
+  "tab_analysis_variables": "Variables",
+  "tab_analysis_links": "Links and groups",
+  "tab_dash_status": "Status and findings",
+  "tab_dash_time": "Over time",
+  "tab_dash_weight": "Weight and yield",
+  "tab_dash_places": "Plots and map",
+  "tab_dash_lots": "All lots"
+});

@@ -15,7 +15,7 @@ const groupLook = g => GROUP_LOOK[g] || GROUP_LOOK[0];
 const groupName = g => g ? t('group', g) : t('isolated');
 const INK = '#1d2a26', MUTED = '#5b6964', LINE = '#e3e8e5', BLUE = '#257de0';
 
-const analysis = { data: null, project: null, charts: {}, regression: null, clusters: null, stale: true };
+const analysis = { data: null, project: null, charts: {}, options: {}, waiting: new Set(), regression: null, clusters: null, stale: true };
 const pick = { variable: 'areaHa', category: 'risk', x: 'areaHa', y: null, method: 'kmeans', k: '', distance: 1, vars: [], ownY: false, ownVars: false };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -38,20 +38,35 @@ const frame = (extra = {}) => ({
 const legend = { top: 0, left: 0, icon: undefined, itemWidth: 12, itemHeight: 12, textStyle: { color: INK } };
 const tip = (title, ...lines) => `<b>${esc(title)}</b><br>${lines.map(esc).join('<br>')}`;
 
-/** Draws one chart, and the same numbers as a table for anyone who cannot use the picture. */
+/** Puts a chart on the page. In a closed tab it has no size, so it waits until refit() finds room for it. */
+function paint(id) {
+  const box = $(`card-${id}`).querySelector('.chart'), option = analysis.options[id];
+  if (!box.clientWidth) { analysis.waiting.add(id); return; }
+  analysis.waiting.delete(id);
+  analysis.charts[id] ??= echarts.init(box, null, { renderer: 'svg' });
+  analysis.charts[id].resize();
+  analysis.charts[id].setOption(typeof option === 'function' ? option(box.clientWidth) : option, true);
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', $(`card-${id}`).querySelector('h3').textContent);
+}
+/** After a tab opens or the page changes size: draws the charts that were waiting, adjusts the visible ones. */
+function refit() {
+  for (const id of Object.keys(analysis.options)) {
+    if (!$(`card-${id}`).querySelector('.chart').clientWidth) continue;
+    if (analysis.waiting.has(id) || typeof analysis.options[id] === 'function') paint(id); else analysis.charts[id].resize();
+  }
+  refitMap();
+}
+
+/** Draws one chart, and the same numbers as a table for anyone who cannot use the picture.
+ *  An option can be a function of the chart's width, when labels have to follow it. */
 function draw(id, option, head, rows, note = '') {
   const card = $(`card-${id}`), box = card.querySelector('.chart');
   card.querySelector('.note').textContent = note;
   explain(id, []); // the previous summary no longer applies
   box.hidden = !option;
-  if (option) {
-    analysis.charts[id] ??= echarts.init(box, null, { renderer: 'svg' });
-    analysis.charts[id].resize();
-    analysis.charts[id].setOption(option, true);
-    box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', card.querySelector('h3').textContent);
-  }
-  card.querySelector('details').hidden = !rows.length;
+  if (option) { analysis.options[id] = option; paint(id); } else { delete analysis.options[id]; analysis.waiting.delete(id); }
+  card.querySelector('details:has(.data)').hidden = !rows.length;
   card.querySelector('.data').replaceChildren(
     el('thead', {}, el('tr', {}, ...head.map(h => el('th', { textContent: h })))),
     el('tbody', {}, ...rows.slice(0, 500).map(r => el('tr', {}, ...r.map(c => el('td', { textContent: typeof c === 'number' ? short(c) : c }))))));
@@ -60,11 +75,11 @@ function draw(id, option, head, rows, note = '') {
 /** How insights.js writes values: words, numbers, percentages, weights, dates. */
 const wording = { word: k => RISKS.includes(k) ? t(k) : TEXT[state.lang][k] ?? label(k), n: v => short(v), pct: v => `${v > 0 && v < 1 ? t('under1') : number(v, 0)}${state.lang === 'fr' ? ' ' : ''}%`, kg: v => `${number(v, 0)} kg`, day: d => new Date(`${d}T12:00:00`).toLocaleDateString(state.lang, { dateStyle: 'medium' }),
   group: g => groupName(g), country: c => countryName(c) };
-/** Writes the summary to the left of a chart. */
+/** Writes the description of a chart. */
 function explain(id, lines) {
   $(`card-${id}`).querySelector('.insight').replaceChildren(...lines.map(([key, ...args]) => el('p', { textContent: t(key, ...args).replace(/ (?=[»:%])|(?<=«) /g, '\u00a0') }))); // no line break inside « » or before %
 }
-/** Puts the summary and the notes on the left of every chart, the picture on the right. */
+/** Joins the description and the notes of every chart; style.css puts them beside the picture, or above it when there is less room. */
 document.querySelectorAll('article[id^="card-"]').forEach(card => {
   const story = el('div', { className: 'story' }, el('div', { className: 'insight' }), card.querySelector('.note') ?? el('p', { className: 'note' }));
   const split = el('div', { className: 'split' }), picture = card.querySelector('.chart, .picture-area');
@@ -94,9 +109,9 @@ function drawBar(records) {
   const key = pick.category, sums = new Map();
   for (const r of records) if (r[key]) sums.set(r[key], (sums.get(r[key]) || 0) + (r.areaHa || 0));
   const rows = key === 'risk' ? RISKS.filter(r => sums.has(r)).map(r => [r, sums.get(r)]) : [...sums].sort((a, b) => b[1] - a[1]);
-  draw('bar', frame({
+  draw('bar', width => frame({
     tooltip: { confine: true, formatter: p => tip(p.name, `${number(p.value)} ha`) },
-    xAxis: xAxis('', { type: 'category', data: rows.map(r => value(r[0])), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, width: Math.max(44, ($('card-bar').clientWidth - 120) / rows.length - 6), overflow: 'break' } }),
+    xAxis: xAxis('', { type: 'category', data: rows.map(r => value(r[0])), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, width: Math.max(44, (width - 88) / rows.length - 6), overflow: 'break' } }),
     yAxis: yAxis('ha', valueAxis),
     series: [{ type: 'bar', barMaxWidth: 48, label: { show: true, position: 'top', color: INK, formatter: p => number(p.value) },
       data: rows.map(([k, v]) => ({ value: v, itemStyle: { color: key === 'risk' ? RISK_LOOK[k].color : BLUE, borderRadius: [4, 4, 0, 0] } })) }]
@@ -260,7 +275,7 @@ function drawClusterControls() {
 // ---- page
 function drawAnalysis() {
   const d = analysis.data, ready = d && d.numeric.length > 0;
-  $('no-analysis').hidden = !!ready; $('cards').hidden = $('filters').hidden = !ready;
+  $('no-analysis').hidden = !!ready; $('cards').hidden = !ready;
   if (!ready) return;
   // Keep the user's choices when they still exist in this project.
   if (!d.numeric.includes(pick.variable)) pick.variable = d.numeric[0];
@@ -311,4 +326,4 @@ $('vars').onchange = e => {
   pick.vars = chosen; pick.ownVars = true; onPage(runClusters)();
 };
 $('on-map').onclick = () => { showGroups(analysis.clusters); showTab('map'); drawMap(true); };
-new ResizeObserver(() => { if (!$('analysis').hidden) Object.values(analysis.charts).forEach(c => c.resize()); }).observe($('analysis'));
+new ResizeObserver(() => { if (!$('analysis').hidden) refit(); }).observe($('analysis'));

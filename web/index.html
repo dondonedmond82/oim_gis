@@ -53,83 +53,103 @@
 </main>
 <section id="analysis" hidden>
   <p id="no-analysis"></p>
-  <div id="filters" class="controls" hidden>
-    <label><span data-t="variable"></span><select id="variable"></select></label>
-    <label><span data-t="category"></span><select id="category"></select></label>
-  </div>
   <div id="cards" hidden>
-    <article id="card-pie">
-      <h3 data-t="c_pie"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-bar">
-      <h3 data-t="c_bar"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-hist">
-      <h3 data-t="c_hist"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-box">
-      <h3 data-t="c_box"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-barh">
-      <h3 data-t="c_barh"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-heat">
-      <h3 data-t="c_heat"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-line">
-      <h3 data-t="c_line"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-area">
-      <h3 data-t="c_area"></h3>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-scatter" class="wide">
-      <h3 data-t="c_scatter"></h3>
-      <div class="controls">
-        <label><span data-t="xVar"></span><select id="x"></select></label>
-        <label><span data-t="yVar"></span><select id="y"></select></label>
+    <div class="chart-tabs" role="tablist" data-tabs="analysis">
+      <button role="tab" id="analysis-tab-overview" aria-controls="analysis-panel-overview" data-t="tab_analysis_overview"></button>
+      <button role="tab" id="analysis-tab-cycles" aria-controls="analysis-panel-cycles" data-t="tab_analysis_cycles"></button>
+      <button role="tab" id="analysis-tab-variables" aria-controls="analysis-panel-variables" data-t="tab_analysis_variables"></button>
+      <button role="tab" id="analysis-tab-links" aria-controls="analysis-panel-links" data-t="tab_analysis_links"></button>
+    </div>
+    <div role="tabpanel" id="analysis-panel-overview" aria-labelledby="analysis-tab-overview" hidden>
+      <div class="controls"><label><span data-t="category"></span><select id="category"></select></label></div>
+      <div class="cards">
+        <article id="card-pie">
+          <h3 data-t="c_pie"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-bar">
+          <h3 data-t="c_bar"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
       </div>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
-    <article id="card-cluster" class="wide">
-      <h3 data-t="c_cluster"></h3>
-      <div class="controls">
-        <label><span data-t="method"></span><select id="method"></select></label>
-        <label id="k-field"><span data-t="kField"></span><select id="k"></select></label>
-        <label id="distance-field" hidden><span data-t="distance"></span><input id="distance" type="number" min="0.05" max="500" step="any" value="1"></label>
-        <button id="on-map" data-t="onMap" disabled></button>
+    </div>
+    <div role="tabpanel" id="analysis-panel-cycles" aria-labelledby="analysis-tab-cycles" hidden>
+      <div class="cards">
+        <article id="card-line">
+          <h3 data-t="c_line"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-area">
+          <h3 data-t="c_area"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
       </div>
-      <fieldset id="vars-field"><legend data-t="clusterVars"></legend><div id="vars"></div></fieldset>
-      <div class="chart"></div>
-      <p class="note"></p>
-      <div class="scroll"><table id="groups"></table></div>
-      <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-    </article>
+    </div>
+    <div role="tabpanel" id="analysis-panel-variables" aria-labelledby="analysis-tab-variables" hidden>
+      <div class="controls"><label><span data-t="variable"></span><select id="variable"></select></label></div>
+      <div class="cards">
+        <article id="card-hist">
+          <h3 data-t="c_hist"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-box">
+          <h3 data-t="c_box"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-barh">
+          <h3 data-t="c_barh"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-heat">
+          <h3 data-t="c_heat"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+      </div>
+    </div>
+    <div role="tabpanel" id="analysis-panel-links" aria-labelledby="analysis-tab-links" hidden>
+      <div class="cards">
+        <article id="card-scatter">
+          <h3 data-t="c_scatter"></h3>
+          <div class="controls">
+            <label><span data-t="xVar"></span><select id="x"></select></label>
+            <label><span data-t="yVar"></span><select id="y"></select></label>
+          </div>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-cluster">
+          <h3 data-t="c_cluster"></h3>
+          <div class="controls">
+            <label><span data-t="method"></span><select id="method"></select></label>
+            <label id="k-field"><span data-t="kField"></span><select id="k"></select></label>
+            <label id="distance-field" hidden><span data-t="distance"></span><input id="distance" type="number" min="0.05" max="500" step="any" value="1"></label>
+            <button id="on-map" data-t="onMap" disabled></button>
+            <details id="vars-field"><summary data-t="clusterVars"></summary><div id="vars"></div></details>
+          </div>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <div class="scroll"><table id="groups"></table></div>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 <section id="trace" hidden>
@@ -147,59 +167,84 @@
     <p id="dash-empty" class="muted" data-t="dashEmpty"></p>
     <div id="dash-cards">
       <h2 data-t="dashboard"></h2>
-      <div class="cards">
-        <article id="card-tpie">
-          <h3 data-t="c_tpie"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article id="card-tline">
-          <h3 data-t="c_tline"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article id="card-tarea">
-          <h3 data-t="c_tarea"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article id="card-theat">
-          <h3 data-t="c_theat"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article id="card-thist">
-          <h3 data-t="c_thist"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article id="card-tbox">
-          <h3 data-t="c_tbox"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article id="card-tscatter" class="wide">
-          <h3 data-t="c_tscatter"></h3>
-          <div class="chart"></div>
-          <p class="note"></p>
-          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
-        </article>
-        <article class="wide" id="card-tmap">
-          <h3 data-t="c_tmap"></h3>
-          <div class="controls"><label><span data-t="lotWord"></span><select id="map-lot"></select></label><span id="map-key"></span></div>
-          <div id="trace-map" class="picture-area"></div>
-        </article>
-        <article class="wide" id="card-ttable">
-          <h3 data-t="c_ttable"></h3>
-          <div class="controls"><input id="lot-find" type="search"><select id="lot-status"></select><button id="lots-csv" data-t="csv"></button><span id="lot-count" class="muted"></span></div>
-          <div class="scroll tall picture-area"><table id="lot-table"></table></div>
-        </article>
+      <div class="chart-tabs" role="tablist" data-tabs="dash">
+        <button role="tab" id="dash-tab-status" aria-controls="dash-panel-status" data-t="tab_dash_status"></button>
+        <button role="tab" id="dash-tab-time" aria-controls="dash-panel-time" data-t="tab_dash_time"></button>
+        <button role="tab" id="dash-tab-weight" aria-controls="dash-panel-weight" data-t="tab_dash_weight"></button>
+        <button role="tab" id="dash-tab-places" aria-controls="dash-panel-places" data-t="tab_dash_places"></button>
+        <button role="tab" id="dash-tab-lots" aria-controls="dash-panel-lots" data-t="tab_dash_lots"></button>
+      </div>
+      <div role="tabpanel" id="dash-panel-status" aria-labelledby="dash-tab-status" hidden>
+        <div class="cards">
+          <article id="card-tpie">
+            <h3 data-t="c_tpie"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+          <article id="card-theat">
+            <h3 data-t="c_theat"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+        </div>
+      </div>
+      <div role="tabpanel" id="dash-panel-time" aria-labelledby="dash-tab-time" hidden>
+        <div class="cards">
+          <article id="card-tline">
+            <h3 data-t="c_tline"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+          <article id="card-tarea">
+            <h3 data-t="c_tarea"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+        </div>
+      </div>
+      <div role="tabpanel" id="dash-panel-weight" aria-labelledby="dash-tab-weight" hidden>
+        <div class="cards">
+          <article id="card-thist">
+            <h3 data-t="c_thist"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+          <article id="card-tbox">
+            <h3 data-t="c_tbox"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+        </div>
+      </div>
+      <div role="tabpanel" id="dash-panel-places" aria-labelledby="dash-tab-places" hidden>
+        <div class="cards">
+          <article id="card-tscatter">
+            <h3 data-t="c_tscatter"></h3>
+            <div class="chart"></div>
+            <p class="note"></p>
+            <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+          </article>
+          <article id="card-tmap">
+            <h3 data-t="c_tmap"></h3>
+            <div class="controls"><label><span data-t="lotWord"></span><select id="map-lot"></select></label><span id="map-key"></span></div>
+            <div id="trace-map" class="picture-area"></div>
+          </article>
+        </div>
+      </div>
+      <div role="tabpanel" id="dash-panel-lots" aria-labelledby="dash-tab-lots" hidden>
+        <div class="cards">
+          <article class="wide" id="card-ttable">
+            <h3 data-t="c_ttable"></h3>
+            <div class="controls"><input id="lot-find" type="search"><select id="lot-status"></select><button id="lots-csv" data-t="csv"></button><span id="lot-count" class="muted"></span></div>
+            <div class="scroll tall picture-area"><table id="lot-table"></table></div>
+          </article>
+        </div>
       </div>
     </div>
   </div>
@@ -249,6 +294,7 @@
 <script src="lotfile.js"></script>
 <script src="trace.js"></script>
 <script src="tracedash.js"></script>
+<script src="tabs.js"></script>
 <script src="shell.js"></script>
 </body>
 </html>
