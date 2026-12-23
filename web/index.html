@@ -13,7 +13,7 @@
   <h1>OIM GIS <span>RCA</span></h1>
   <select id="project"></select>
   <button id="new-project" data-t="newProject"></button>
-  <nav><button id="tab-map" aria-pressed="true" data-t="tabMap"></button><button id="tab-analysis" aria-pressed="false" data-t="tabAnalysis"></button></nav>
+  <nav><button id="tab-map" aria-pressed="true" data-t="tabMap"></button><button id="tab-analysis" aria-pressed="false" data-t="tabAnalysis"></button><button id="tab-trace" aria-pressed="false" data-t="tabTrace"></button></nav>
   <button id="lang" class="quiet"></button>
 </header>
 <p id="demo" class="banner" hidden data-t="demo"></p>
@@ -123,6 +123,16 @@
     </article>
   </div>
 </section>
+<section id="trace" hidden>
+  <p id="trace-message" role="status"></p>
+  <aside>
+    <label class="button primary" id="import-lot"><span data-t="importLot"></span><input id="lot-file" type="file" accept=".csv,text/csv"></label>
+    <p class="note"><button id="lot-template" class="link" data-t="lotTemplate"></button><button id="new-lot" class="link" data-t="typeLot"></button></p>
+    <p id="no-lots" data-t="noLots"></p>
+    <ul id="lots"></ul>
+  </aside>
+  <div id="lot"></div>
+</section>
 <dialog id="project-dialog">
   <form method="dialog">
     <h2 data-t="newProject"></h2>
@@ -136,5 +146,7 @@
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 <script src="analysis.js"></script>
+<script src="lotfile.js"></script>
+<script src="trace.js"></script>
 </body>
 </html>

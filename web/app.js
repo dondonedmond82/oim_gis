@@ -155,7 +155,7 @@ async function refresh(fit = false) {
     clearTimeout(state.polling);
     if (active) { say(t('running')); state.polling = setTimeout(guard(watch), 3000); }
   }
-  showGroups(null); drawMap(fit); drawPanels(); drawDetail(); analysisChanged(true);
+  showGroups(null); drawMap(fit); drawPanels(); drawDetail(); analysisChanged(true); traceChanged(false);
 }
 async function watch() {
   const p = state.project, runs = await api(`/projects/${p.id}/runs`);
@@ -179,7 +179,7 @@ async function loadProjects(id) {
   await open(all.find(p => p.id === (id || remember('project'))) || all[0] || null);
 }
 
-$('lang').onclick = () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; remember('lang', state.lang); say(''); drawText(); showGroups(state.groups); drawMap(); drawPanels(); drawDetail(); analysisChanged(false); };
+$('lang').onclick = () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; remember('lang', state.lang); say(''); drawText(); showGroups(state.groups); drawMap(); drawPanels(); drawDetail(); analysisChanged(false); traceChanged(true); };
 $('new-project').onclick = () => { $('name').value = ''; $('project-dialog').returnValue = ''; $('project-dialog').showModal(); };
 $('project-dialog').onclose = guard(async () => {
   if ($('project-dialog').returnValue !== 'ok') return;

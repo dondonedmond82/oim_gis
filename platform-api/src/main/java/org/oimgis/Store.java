@@ -3,29 +3,21 @@ package org.oimgis;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import javax.sql.DataSource;
 
 /** All SQL lives here. */
-final class Store {
+final class Store extends Db {
     record Project(UUID id, String name, Commodity commodity) {}
 
     record Run(UUID id, UUID projectId, String status, String token, long ageSeconds) {}
 
-    private interface Row<T> {
-        T read(ResultSet rs) throws SQLException;
-    }
-
-    private final DataSource db;
-
     Store(DataSource db) {
-        this.db = db;
+        super(db);
     }
 
     // ---- projects
@@ -131,6 +123,9 @@ final class Store {
                     .put("reviewedAt", rs.getString("reviewed_at"));
             p.set("issues", Json.parse(rs.getString("issues")));
             p.set("indicators", Json.parse(rs.getString("indicators")));
+            // Optional column of the user's file; only used to pre-fill quantities when a lot is prepared.
+            JsonNode harvest = Json.parse(rs.getString("attributes")).path("harvest_kg");
+            if (harvest.isNumber()) p.set("harvestKg", harvest);
             if (details) {
                 p.set("attributes", Json.parse(rs.getString("attributes")));
                 p.set("raw", Json.parse(rs.getString("raw")));
@@ -239,66 +234,5 @@ final class Store {
                               ORDER BY cycle DESC LIMIT 1) r ON true
                 WHERE p.id = ?""", decision, interpreter, note, plotId);
         if (rows == 0) throw new ApiException(409, "not_analysed", "Unknown plot, or its project has no completed analysis");
-    }
-
-    // ---- plumbing
-
-    static final class DbException extends RuntimeException {
-        final String state;
-
-        DbException(SQLException e) {
-            super(e);
-            this.state = e.getSQLState();
-        }
-    }
-
-    private interface Work<T> {
-        T run(Connection c) throws SQLException;
-    }
-
-    private <T> T transaction(Work<T> work) {
-        try (Connection c = db.getConnection()) {
-            c.setAutoCommit(false);
-            try {
-                T result = work.run(c);
-                c.commit();
-                return result;
-            } catch (SQLException | RuntimeException e) {
-                c.rollback();
-                throw e;
-            }
-        } catch (SQLException e) {
-            throw new DbException(e);
-        }
-    }
-
-    private <T> List<T> query(String sql, Row<T> row, Object... args) {
-        try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            bind(ps, args);
-            List<T> out = new ArrayList<>();
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) out.add(row.read(rs));
-            }
-            return out;
-        } catch (SQLException e) {
-            throw new DbException(e);
-        }
-    }
-
-    private int update(String sql, Object... args) {
-        try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            bind(ps, args);
-            return ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new DbException(e);
-        }
-    }
-
-    private static void bind(PreparedStatement ps, Object... args) throws SQLException {
-        for (int i = 0; i < args.length; i++) ps.setObject(i + 1, args[i]);
-    }
-
-    private static String text(JsonNode node, String field) {
-        return node.hasNonNull(field) ? node.path(field).asText() : null;
     }
 }

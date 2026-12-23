@@ -273,12 +273,13 @@ function analysisChanged(dataChanged) {
 }
 
 function showTab(name) {
-  $('analysis').hidden = name !== 'analysis'; $('map-view').hidden = name === 'analysis';
-  for (const b of ['map', 'analysis']) $(`tab-${b}`).setAttribute('aria-pressed', String(b === name));
-  if (name === 'analysis') onPage(loadAnalysis)(); else map.invalidateSize();
+  $('analysis').hidden = name !== 'analysis'; $('map-view').hidden = name !== 'map'; $('trace').hidden = name !== 'trace';
+  for (const b of ['map', 'analysis', 'trace']) $(`tab-${b}`).setAttribute('aria-pressed', String(b === name));
+  if (name === 'analysis') onPage(loadAnalysis)(); else if (name === 'trace') traced(loadLots)(); else map.invalidateSize();
 }
 $('tab-map').onclick = () => showTab('map');
 $('tab-analysis').onclick = () => showTab('analysis');
+$('tab-trace').onclick = () => showTab('trace');
 $('variable').onchange = e => { pick.variable = e.target.value; drawHist(); drawBox(); drawBarh(analysis.data.records); };
 $('category').onchange = e => { pick.category = e.target.value; drawBar(analysis.data.records); };
 $('x').onchange = e => { pick.x = e.target.value; if (pick.y === pick.x) pick.y = analysis.data.numeric.find(v => v !== pick.x);

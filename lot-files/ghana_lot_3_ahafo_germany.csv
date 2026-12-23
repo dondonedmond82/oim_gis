@@ -1,0 +1,8 @@
+sep=;
+description;hs_code;origin;destination;exporter;buyer;harvest_from;harvest_to;legal_ref;plot_code;quantity_kg
+Dried cocoa beans (FICTIONAL EXAMPLE);1801;GH;DE;Example Exporter A;Example Buyer Germany;2026-09-15;2026-11-15;;GH-AH-002;1031
+;;;;;;;;;GH-AH-004;775
+;;;;;;;;;GH-AH-005;446
+;;;;;;;;;GH-AH-009;568
+;;;;;;;;;GH-AH-010;505
+;;;;;;;;;GH-AH-012;341

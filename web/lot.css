@@ -1,0 +1,9 @@
+body { font:14px/1.45 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif; color:#1d2a26; margin:0; background:#f1f4f2 }
+main { background:#fff; max-width:800px; margin:0 auto 24px; padding:32px 40px } .bar { max-width:880px; margin:12px auto; text-align:right }
+button { font:inherit; padding:8px 14px; background:#1c5d46; color:#fff; border:0; border-radius:5px; cursor:pointer }
+h1 { font-size:22px; margin:0 } h2 { font-size:16px; margin:24px 0 6px; border-bottom:1px solid #d5dcd8; padding-bottom:4px } p { margin:6px 0 }
+table { width:100%; border-collapse:collapse; font-size:12.5px } th,td { text-align:left; padding:4px 10px 4px 0; border-bottom:1px solid #e3e8e5; vertical-align:top } thead { display:table-header-group } tr { break-inside:avoid }
+th { color:#5b6964; font-weight:600 } .num { text-align:right } .facts th { width:34% } .warn { border:2px solid #c2331f; color:#8f2114; padding:8px 12px; font-weight:700; margin:12px 0 }
+code { font-size:11.5px; overflow-wrap:anywhere } .small { color:#5b6964; font-size:12px }
+@media print { body { background:#fff } .bar { display:none } main { padding:0; margin:0; max-width:none } @page { size:A4; margin:16mm } }
+td:first-child { white-space:nowrap }
