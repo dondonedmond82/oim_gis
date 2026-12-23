@@ -42,6 +42,7 @@ const tip = (title, ...lines) => `<b>${esc(title)}</b><br>${lines.map(esc).join(
 function draw(id, option, head, rows, note = '') {
   const card = $(`card-${id}`), box = card.querySelector('.chart');
   card.querySelector('.note').textContent = note;
+  explain(id, []); // the previous summary no longer applies
   box.hidden = !option;
   if (option) {
     analysis.charts[id] ??= echarts.init(box, null, { renderer: 'svg' });
@@ -55,6 +56,21 @@ function draw(id, option, head, rows, note = '') {
     el('thead', {}, el('tr', {}, ...head.map(h => el('th', { textContent: h })))),
     el('tbody', {}, ...rows.slice(0, 500).map(r => el('tr', {}, ...r.map(c => el('td', { textContent: typeof c === 'number' ? short(c) : c }))))));
 }
+
+/** How insights.js writes values: words, numbers, percentages, weights, dates. */
+const wording = { word: k => RISKS.includes(k) ? t(k) : TEXT[state.lang][k] ?? label(k), n: v => short(v), pct: v => `${v > 0 && v < 1 ? t('under1') : number(v, 0)}${state.lang === 'fr' ? ' ' : ''}%`, kg: v => `${number(v, 0)} kg`, day: d => new Date(`${d}T12:00:00`).toLocaleDateString(state.lang, { dateStyle: 'medium' }),
+  group: g => groupName(g), country: c => countryName(c) };
+/** Writes the summary to the left of a chart. */
+function explain(id, lines) {
+  $(`card-${id}`).querySelector('.insight').replaceChildren(...lines.map(([key, ...args]) => el('p', { textContent: t(key, ...args).replace(/ (?=[»:%])|(?<=«) /g, '\u00a0') }))); // no line break inside « » or before %
+}
+/** Puts the summary and the notes on the left of every chart, the picture on the right. */
+document.querySelectorAll('article[id^="card-"]').forEach(card => {
+  const story = el('div', { className: 'story' }, el('div', { className: 'insight' }), card.querySelector('.note') ?? el('p', { className: 'note' }));
+  const split = el('div', { className: 'split' }), picture = card.querySelector('.chart, .picture-area');
+  picture.replaceWith(split);
+  split.append(story, picture);
+});
 
 function options(select, keys, chosen, name = label) {
   select.replaceChildren(...keys.map(k => el('option', { value: k, textContent: name(k) })));
@@ -71,6 +87,7 @@ function drawPie(records) {
       label: { color: INK, formatter: p => `${p.name}\n${p.value} (${number(p.percent, 0)} %)` },
       data: rows.map(([r, n]) => ({ name: t(r), value: n, itemStyle: { color: RISK_LOOK[r].color } })) }]
   }), [t('result'), t('plots')], rows.map(([r, n]) => [t(r), n]));
+  explain('pie', INSIGHTS.pie(records, wording));
 }
 
 function drawBar(records) {
@@ -84,6 +101,7 @@ function drawBar(records) {
     series: [{ type: 'bar', barMaxWidth: 48, label: { show: true, position: 'top', color: INK, formatter: p => number(p.value) },
       data: rows.map(([k, v]) => ({ value: v, itemStyle: { color: key === 'risk' ? RISK_LOOK[k].color : BLUE, borderRadius: [4, 4, 0, 0] } })) }]
   }), [label(key), 'ha'], rows.map(([k, v]) => [value(k), v]));
+  explain('bar', INSIGHTS.bar(rows, { ...wording, word: value }));
 }
 
 function drawBarh(records) {
@@ -98,6 +116,7 @@ function drawBarh(records) {
     series: RISKS.filter(r => rows.some(x => x.risk === r)).map(risk => ({ type: 'bar', stack: 'one', name: t(risk), barMaxWidth: 14,
       itemStyle: { color: RISK_LOOK[risk].color, borderRadius: [0, 4, 4, 0] }, data: rows.map(r => r.risk === risk ? r[key] : null) }))
   }), [t('plotCode'), label(key), t('result')], rows.map(r => [r.plotCode, r[key], t(r.risk)]));
+  explain('barh', INSIGHTS.barh(rows, key, records.filter(r => has(r, key)).map(r => r[key]), wording));
 }
 
 function drawHist() {
@@ -110,6 +129,7 @@ function drawHist() {
     yAxis: yAxis(t('plots'), { ...valueAxis, minInterval: 1 }),
     series: [{ type: 'bar', barCategoryGap: '4%', itemStyle: { color: BLUE, borderRadius: [4, 4, 0, 0] }, data: h.counts }]
   }), [label(pick.variable), t('plots')], rows);
+  explain('hist', INSIGHTS.hist(analysis.data.records.filter(r => has(r, pick.variable)).map(r => r[pick.variable]), pick.variable, wording));
 }
 
 function drawBox() {
@@ -124,6 +144,7 @@ function drawBox() {
       { type: 'scatter', symbolSize: 8, itemStyle: { color: INK }, data: risks.flatMap((r, i) => boxes[r].outliers.map(v => [i, v])) }]
   }), [t('result'), t('plots'), ...['min', 'q1', 'median', 'q3', 'max'].map(k => t(k))], risks.map(r => [t(r), boxes[r].n, ...boxes[r].box]),
   t('boxNote'));
+  explain('box', INSIGHTS.box(boxes, wording));
 }
 
 function drawHistory() {
@@ -140,6 +161,7 @@ function drawHistory() {
         itemStyle: { color: RISK_LOOK[r].color }, ...(id === 'area' ? { stack: 'total', areaStyle: { color: RISK_LOOK[r].color, opacity: .85 } } : {}),
         data: cycles.map(c => at(c, r, key)) }))
     }) : null, [t('cycleWord'), ...risks.map(t)], cycles.map(c => [String(c), ...risks.map(r => at(c, r, key))]), note);
+    explain(id, INSIGHTS[id](h, wording));
   }
 }
 
@@ -157,6 +179,7 @@ function drawHeat() {
     series: [{ type: 'heatmap', data: cells, itemStyle: { borderColor: '#fff', borderWidth: 2 },
       label: { show: true, formatter: p => p.value[2] === '-' ? '' : two(p.value[2]), fontSize: 11 } }]
   }) : null, ['', ...names], values.map((row, i) => [names[i], ...row.map(v => v ?? '–')]), t('heatNote'));
+  explain('heat', INSIGHTS.heat(variables, values, { ...wording, n: two }));
 }
 
 async function drawScatter() {
@@ -180,6 +203,7 @@ async function drawScatter() {
       data: used.filter(r => r.risk === k).map(r => ({ name: r.plotCode, value: [r[x], r[y]] })) })),
     ...(fit ? [{ type: 'line', name: t('regression'), symbol: 'none', lineStyle: { color: INK, width: 2 }, itemStyle: { color: INK }, data: fit.line }] : [])]
   }), [t('plotCode'), label(x), label(y), t('result')], used.map(r => [r.plotCode, r[x], r[y], t(r.risk)]), note);
+  explain('scatter', INSIGHTS.scatter(fit, x, y, wording));
 }
 
 // ---- clustering
@@ -214,6 +238,7 @@ function drawClusters() {
     series: series.map(([name, look, rs]) => ({ type: 'scatter', name, symbol: look.symbol, symbolSize: 12, itemStyle: { color: look.color, borderColor: '#fff', borderWidth: look.symbol === 'emptyCircle' ? 0 : 1 },
       data: rs.map(r => ({ name: r.plotCode, value: [r[x], r[y]] })) }))
   }), [t('plotCode'), t('groupWord'), label(x), label(y)], used.map(r => [r.plotCode, groupName(c.assignments[r.id]), r[x], r[y]]), note);
+  explain('cluster', INSIGHTS.cluster(c, wording));
   $('groups').replaceChildren(
     el('thead', {}, el('tr', {}, ...[t('groupWord'), t('plots'), 'ha', t('high'), ...c.variables.map(v => t('mean', label(v)))].map(h => el('th', { textContent: h })))),
     el('tbody', {}, ...c.groups.map(g => {
@@ -272,14 +297,6 @@ function analysisChanged(dataChanged) {
   if (!$('analysis').hidden) onPage(loadAnalysis)();
 }
 
-function showTab(name) {
-  $('analysis').hidden = name !== 'analysis'; $('map-view').hidden = name !== 'map'; $('trace').hidden = name !== 'trace';
-  for (const b of ['map', 'analysis', 'trace']) $(`tab-${b}`).setAttribute('aria-pressed', String(b === name));
-  if (name === 'analysis') onPage(loadAnalysis)(); else if (name === 'trace') traced(loadLots)(); else map.invalidateSize();
-}
-$('tab-map').onclick = () => showTab('map');
-$('tab-analysis').onclick = () => showTab('analysis');
-$('tab-trace').onclick = () => showTab('trace');
 $('variable').onchange = e => { pick.variable = e.target.value; drawHist(); drawBox(); drawBarh(analysis.data.records); };
 $('category').onchange = e => { pick.category = e.target.value; drawBar(analysis.data.records); };
 $('x').onchange = e => { pick.x = e.target.value; if (pick.y === pick.x) pick.y = analysis.data.numeric.find(v => v !== pick.x);

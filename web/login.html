@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.svg">
+<title>OIM GIS</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<section class="side" aria-hidden="true">
+  <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#3f8a6c" stroke-width="1.5" opacity=".7">
+      <path d="M-20 180C120 120 210 240 340 190S520 90 640 150"/><path d="M-20 230C120 175 215 295 345 240S525 150 640 205"/><path d="M-20 290C130 240 225 350 355 300S530 215 640 265"/>
+      <path d="M-20 560C110 500 240 610 350 560S540 480 640 540"/><path d="M-20 610C115 555 245 665 355 612S545 535 640 592"/><path d="M-20 670C120 615 250 720 360 668S550 595 640 650"/>
+    </g>
+    <g stroke="#e9f3ee" stroke-width="2.5" stroke-linejoin="round" fill-opacity=".28">
+      <path fill="#7fd0a8" d="M96 330l92-34 44 62-38 70-88-12z"/><path fill="#7fd0a8" d="M250 352l98-22 34 74-62 52-80-38z"/><path fill="#f2b544" d="M402 318l84 20-8 88-74-6-28-52z"/>
+      <path fill="#7fd0a8" d="M130 452l78-6 26 62-70 46-54-44z"/><path fill="#e2735f" d="M262 484l84-30 52 48-44 66-84-18z"/><path fill="#7fd0a8" d="M420 452l78 10 14 74-80 26-30-54z"/>
+    </g>
+  </svg>
+</section>
+<main>
+  <button id="lang" type="button"></button>
+  <form id="form">
+    <img src="logo.svg" alt="" width="52" height="52">
+    <h1>OIM GIS</h1>
+    <p id="about"></p>
+    <label><span id="l-user"></span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+    <label><span id="l-pass"></span><input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="error" role="alert"></p>
+    <button id="enter"></button>
+    <p id="notice"></p>
+  </form>
+</main>
+<script src="i18n.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

@@ -16,6 +16,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** The rules a lot must meet between its preparation and its export. No database, no network. */
 final class Trace {
@@ -101,8 +103,14 @@ final class Trace {
         return out;
     }
 
+    private static final Pattern SIGNATURE = Pattern.compile("(.*) \\(([a-z0-9._-]+)\\)");
+
+    /** Compares "Full Name (user.name)" by user name. Lots older than the accounts only have a typed name. */
     static boolean samePerson(String a, String b) {
-        return normal(a).equals(normal(b));
+        Matcher x = SIGNATURE.matcher(a), y = SIGNATURE.matcher(b);
+        boolean signedA = x.matches(), signedB = y.matches();
+        if (signedA && signedB) return x.group(2).equals(y.group(2));
+        return normal(signedA ? x.group(1) : a).equals(normal(signedB ? y.group(1) : b));
     }
 
     private static String normal(String name) {

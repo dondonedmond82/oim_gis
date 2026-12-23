@@ -17,6 +17,7 @@
   print.textContent = t('print'); print.onclick = () => window.print();
 
   const r = await fetch(`/api/lots/${encodeURIComponent(new URLSearchParams(location.search).get('id') || '')}`), lot = await r.json();
+  if (r.status === 401) { location.replace('login.html'); return; }
   if (!r.ok) { doc.textContent = TEXT[lang][lot.code] || lot.message; return; }
   document.title = `${lot.code} – ${t('docTitle')}`;
   const check = [...lot.events].reverse().find(e => e.data.findings)?.data;

@@ -136,6 +136,48 @@ final class LotStore extends Db {
         return out;
     }
 
+    /** What the dashboard is drawn from: each lot with its dates and last findings, and who supplied what. */
+    ObjectNode facts(UUID projectId) {
+        ObjectNode out = Json.object();
+        ArrayNode lots = out.putArray("lots"), supplies = out.putArray("supplies");
+        query("""
+                SELECT l.*, (SELECT sum(quantity_kg) FROM lot_plot WHERE lot_id = l.id) AS kg,
+                       (SELECT count(*) FROM lot_plot WHERE lot_id = l.id) AS plots,
+                       (SELECT max(at) FROM lot_event WHERE lot_id = l.id AND step = 'initiated') AS initiated_at,
+                       (SELECT max(at) FROM lot_event WHERE lot_id = l.id AND status = 'validated') AS validated_at,
+                       (SELECT max(at) FROM lot_event WHERE lot_id = l.id AND status = 'exported') AS exported_at,
+                       (SELECT data FROM lot_event WHERE lot_id = l.id AND step NOT IN ('initiated', 'revised')
+                        ORDER BY seq DESC LIMIT 1) AS last_check
+                FROM lot l WHERE l.project_id = ? ORDER BY l.created_at""", rs -> {
+            ObjectNode n = lots.addObject().put("id", rs.getString("id")).put("code", rs.getString("lot_code"))
+                    .put("status", rs.getString("status")).put("destination", rs.getString("destination"))
+                    .put("exporter", rs.getString("exporter")).put("buyer", rs.getString("buyer"))
+                    .put("kg", rs.getBigDecimal("kg")).put("plots", rs.getInt("plots"))
+                    .put("initiatedAt", rs.getString("initiated_at")).put("exportedAt", rs.getString("exported_at"));
+            // A lot sent back after validation is no longer validated.
+            boolean validated = Set.of("validated", "exported").contains(rs.getString("status"));
+            n.put("validatedAt", validated ? rs.getString("validated_at") : null);
+            ArrayNode findings = n.putArray("findings");
+            // After a correction, the old findings no longer describe the lot.
+            JsonNode last = Json.parse("draft".equals(rs.getString("status")) ? null : rs.getString("last_check"));
+            for (JsonNode f : last.path("findings")) {
+                findings.addObject().put("code", f.path("code").asText()).put("level", f.path("level").asText())
+                        .put("plots", f.path("plots").size());
+            }
+            return null;
+        }, projectId);
+        query("""
+                SELECT lp.lot_id, lp.plot_id, p.plot_code, p.area_ha, lp.quantity_kg FROM lot_plot lp
+                JOIN lot l ON l.id = lp.lot_id JOIN plot p ON p.id = lp.plot_id
+                WHERE l.project_id = ? ORDER BY p.plot_code""", rs -> {
+            supplies.addObject().put("lotId", rs.getString("lot_id")).put("plotId", rs.getString("plot_id"))
+                    .put("plotCode", rs.getString("plot_code")).put("areaHa", rs.getDouble("area_ha"))
+                    .put("kg", rs.getBigDecimal("quantity_kg"));
+            return null;
+        }, projectId);
+        return out;
+    }
+
     ObjectNode view(UUID id) {
         return transaction(c -> {
             Lot lot = query(c, "SELECT * FROM lot WHERE id = ?", LotStore::lot, id).stream().findFirst()

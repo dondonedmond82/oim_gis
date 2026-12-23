@@ -3,25 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="logo.svg">
 <title>OIM GIS RCA</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
+  <img src="logo.svg" alt="" width="34" height="34">
   <h1>OIM GIS <span>RCA</span></h1>
-  <select id="project"></select>
-  <button id="new-project" data-t="newProject"></button>
-  <nav><button id="tab-map" aria-pressed="true" data-t="tabMap"></button><button id="tab-analysis" aria-pressed="false" data-t="tabAnalysis"></button><button id="tab-trace" aria-pressed="false" data-t="tabTrace"></button></nav>
-  <button id="lang" class="quiet"></button>
+  <nav>
+    <button id="tab-home" data-t="tabHome"></button><button id="tab-map" data-t="tabMap" hidden></button><button id="tab-analysis" data-t="tabAnalysis" hidden></button><button id="tab-trace" data-t="tabTrace" hidden></button><button id="tab-admin" data-t="tabAdmin" hidden></button>
+  </nav>
+  <div class="tools">
+    <select id="project"></select>
+    <button id="new-project" data-t="newProject" data-right="manage_data" hidden></button>
+    <details id="user-menu"><summary><span id="who"></span></summary><div><button id="change-password" data-t="changePassword"></button><button id="lang"></button><button id="logout" data-t="signOut"></button></div></details>
+  </div>
 </header>
 <p id="demo" class="banner" hidden data-t="demo"></p>
-<main id="map-view">
+<section id="home">
+  <div id="home-body"></div>
+  <footer data-t="notOfficial"></footer>
+</section>
+<main id="map-view" hidden>
   <aside>
     <section id="actions" hidden>
-      <label class="button"><span data-t="addPlots"></span><input id="file" type="file" accept=".geojson,.json"></label>
-      <button id="analyse" class="primary" data-t="analyse"></button>
+      <label class="button" data-right="manage_data"><span data-t="addPlots"></span><input id="file" type="file" accept=".geojson,.json"></label>
+      <button id="analyse" class="primary" data-t="analyse" data-right="manage_data"></button>
       <p id="message" role="status"></p>
     </section>
     <section id="summary" hidden>
@@ -126,13 +135,103 @@
 <section id="trace" hidden>
   <p id="trace-message" role="status"></p>
   <aside>
+    <button id="to-dash" data-t="dashboard"></button>
+    <div data-right="prepare_lots">
     <label class="button primary" id="import-lot"><span data-t="importLot"></span><input id="lot-file" type="file" accept=".csv,text/csv"></label>
     <p class="note"><button id="lot-template" class="link" data-t="lotTemplate"></button><button id="new-lot" class="link" data-t="typeLot"></button></p>
+    </div>
     <p id="no-lots" data-t="noLots"></p>
     <ul id="lots"></ul>
   </aside>
-  <div id="lot"></div>
+  <div id="dash">
+    <p id="dash-empty" class="muted" data-t="dashEmpty"></p>
+    <div id="dash-cards">
+      <h2 data-t="dashboard"></h2>
+      <div class="cards">
+        <article id="card-tpie">
+          <h3 data-t="c_tpie"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-tline">
+          <h3 data-t="c_tline"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-tarea">
+          <h3 data-t="c_tarea"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-theat">
+          <h3 data-t="c_theat"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-thist">
+          <h3 data-t="c_thist"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-tbox">
+          <h3 data-t="c_tbox"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article id="card-tscatter" class="wide">
+          <h3 data-t="c_tscatter"></h3>
+          <div class="chart"></div>
+          <p class="note"></p>
+          <details><summary data-t="seeData"></summary><div class="scroll"><table class="data"></table></div></details>
+        </article>
+        <article class="wide" id="card-tmap">
+          <h3 data-t="c_tmap"></h3>
+          <div class="controls"><label><span data-t="lotWord"></span><select id="map-lot"></select></label><span id="map-key"></span></div>
+          <div id="trace-map" class="picture-area"></div>
+        </article>
+        <article class="wide" id="card-ttable">
+          <h3 data-t="c_ttable"></h3>
+          <div class="controls"><input id="lot-find" type="search"><select id="lot-status"></select><button id="lots-csv" data-t="csv"></button><span id="lot-count" class="muted"></span></div>
+          <div class="scroll tall picture-area"><table id="lot-table"></table></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div id="lot" hidden></div>
 </section>
+<section id="admin" hidden>
+  <p id="admin-message" class="bad" role="alert"></p>
+  <article>
+    <div class="title"><h2 data-t="accounts"></h2><button id="new-user" class="primary" data-t="newUser"></button></div>
+    <div class="scroll tall"><table id="users"></table></div>
+  </article>
+  <article>
+    <div class="title"><h2 data-t="activityLog"></h2><label><span data-t="search"></span><input id="activity-find" type="search"></label></div>
+    <p class="muted" data-t="activityNote"></p>
+    <div class="scroll tall"><table id="activity"></table></div>
+  </article>
+</section>
+<div id="toasts" role="status"></div>
+<dialog id="user-dialog"></dialog>
+<dialog id="password-dialog">
+  <form id="password-form">
+    <h2 data-t="changePassword"></h2>
+    <p id="password-why"></p>
+    <input name="username" autocomplete="username" hidden>
+    <label><span data-t="currentPassword"></span><input name="current" type="password" autocomplete="current-password" required></label>
+    <label><span data-t="nextPassword"></span><input name="next" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label>
+    <label><span data-t="againPassword"></span><input name="again" type="password" autocomplete="new-password" required></label>
+    <p class="muted" data-t="weak_password"></p>
+    <p id="password-error" class="bad" role="alert"></p>
+    <div class="row"><button class="primary" data-t="save"></button><button type="button" id="password-cancel" data-t="cancel"></button></div>
+  </form>
+</dialog>
 <dialog id="project-dialog">
   <form method="dialog">
     <h2 data-t="newProject"></h2>
@@ -145,8 +244,11 @@
 <script src="vendor/echarts/echarts.min.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
+<script src="insights.js"></script>
 <script src="analysis.js"></script>
 <script src="lotfile.js"></script>
 <script src="trace.js"></script>
+<script src="tracedash.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>

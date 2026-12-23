@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from . import analytics
+from . import lots as lot_figures
 from .analytics import AnalyticsError
 from .checks import check_collection
 from .stats import agreement
@@ -41,6 +42,11 @@ class Reviewed(BaseModel):
 
 class Rows(BaseModel):
     rows: list[dict[str, Any]]
+
+
+class LotsIn(BaseModel):
+    lots: list[dict[str, Any]]
+    supplies: list[dict[str, Any]]
 
 
 class RegressionIn(Rows):
@@ -107,3 +113,8 @@ def regression(body: RegressionIn) -> dict:
 @app.post("/analytics/clusters")
 def clusters(body: ClustersIn) -> dict:
     return analytics.clusters(body.rows, body.method, body.variables, body.k, body.distanceKm)
+
+
+@app.post("/analytics/lots")
+def lots(body: LotsIn) -> dict:
+    return lot_figures.dashboard(body.lots, body.supplies)

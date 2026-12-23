@@ -41,13 +41,13 @@ header nav button { background:transparent; color:#fff; border-color:#ffffff80 }
 #groups-bar { position:absolute; z-index:800; bottom:24px; left:346px; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:8px 12px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; max-width:calc(100% - 700px); min-width:220px }
 #analysis { flex:1; min-height:0; overflow:auto; padding:16px } #no-analysis { color:var(--muted) }
 .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end } .controls label { color:var(--muted) } .controls select,.controls input { color:var(--ink); max-width:260px }
-#filters { margin-bottom:16px } #cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+#filters { margin-bottom:16px } #cards,.cards { display:grid; grid-template-columns:minmax(0,1fr); gap:16px }
 article { background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:14px 16px; min-width:0 } .wide { grid-column:1/-1 }
 h3 { font-size:15px; margin:0 0 10px } .chart { height:300px; margin-top:10px } #card-heat .chart,#card-barh .chart { height:440px } .wide .chart { height:400px }
 .note { color:var(--muted); white-space:pre-line; margin:8px 0 } .note:empty { display:none }
 summary { cursor:pointer; color:var(--green) } .scroll { overflow:auto; max-height:320px } .scroll td,.scroll th { padding:4px 12px 4px 0; white-space:nowrap }
 fieldset { border:1px solid var(--line); border-radius:5px; margin:12px 0 0; padding:6px 12px 10px } legend { color:var(--muted) } #vars { display:flex; flex-wrap:wrap; gap:4px 18px }
-@media (max-width:820px) { #cards { grid-template-columns:minmax(0,1fr) } #groups-bar { position:static; max-width:none; order:-1 } #analysis { padding:10px } }
+@media (max-width:820px) { #cards,.cards { grid-template-columns:minmax(0,1fr) } #groups-bar { position:static; max-width:none; order:-1 } #analysis { padding:10px } }
 #trace { flex:1; min-height:0; display:grid; grid-template-columns:330px minmax(0,1fr); overflow:hidden } #trace>aside { width:auto; padding:16px } #lot { overflow:auto; padding:18px 22px }
 #trace-message:empty { display:none } #trace-message { margin:0; padding:10px 22px; background:#fbe9e6; color:#8f2114; grid-column:1/-1 }
 #lots { margin-top:12px } #lots button { width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 6px; display:flex; justify-content:space-between; align-items:start; gap:8px } #lots [aria-current=true] { background:var(--wash) }
@@ -60,3 +60,27 @@ fieldset { border:1px solid var(--line); border-radius:5px; margin:12px 0 0; pad
 .history small { display:block } #lot h2 .status { margin-left:6px } .lot-form td:nth-child(-n+2),.lot-form th:nth-child(-n+2),.lot-form td:nth-child(4),.lot-form th:nth-child(4) { text-align:left }
 #lot-file { position:absolute; opacity:0; width:1px; padding:0 } .button.off { opacity:.55; cursor:default } #trace-message { white-space:pre-line }
 .button.primary { background:var(--green); color:#fff } .link { border:0; background:none; color:var(--green); text-decoration:underline; padding:4px 0; margin-right:16px }
+
+/* frame */
+header { padding:8px 16px; flex-wrap:wrap } header img { border-radius:7px } h1 { margin-right:6px } header nav { gap:2px } header nav button,header nav button:first-child,header nav button:last-child { border:0; border-radius:5px; padding:8px 12px } header nav button:not([aria-pressed=true]):hover { background:#ffffff22 }
+.tools { margin-left:auto; display:flex; gap:8px; align-items:center } #user-menu { position:relative; color:#fff } #user-menu summary { color:#fff; padding:8px 10px; border-radius:5px; border:1px solid #ffffff80; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#user-menu div { position:absolute; right:0; top:calc(100% + 6px); z-index:1200; background:#fff; border:1px solid var(--line); border-radius:6px; box-shadow:0 6px 18px #0003; display:grid; min-width:220px; padding:6px } #user-menu div button { margin:0; text-align:left; border:0; background:none; border-radius:4px } #user-menu div button:hover { background:var(--wash) }
+.muted { color:var(--muted) } .bad { color:var(--high) } .bad:empty { display:none }
+#home,#admin { flex:1; min-height:0; overflow:auto; padding:24px 28px } #home { display:flex; flex-direction:column } #home footer { margin-top:auto; padding-top:28px; color:var(--muted); font-size:13px } .hello { font-size:24px; margin:0 } #home-body>.muted { margin:4px 0 20px }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:22px } .tile { background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:14px 16px; text-align:left; display:grid; gap:2px } .tile b { font-size:30px; line-height:1.15; font-weight:650 } .tile span,.tile small { color:var(--muted) }
+.columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px } .panel { background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:16px } .todo li+li { border-top:1px solid var(--line) } .todo button { width:100%; border:0; background:none; border-radius:0; text-align:left; padding:11px 4px; display:flex; justify-content:space-between; gap:10px; align-items:center } .todo button:hover { background:var(--wash) }
+#admin article { margin-bottom:18px } .title { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px } .title h2 { font-size:18px; margin:0 } .title label { display:flex; align-items:center; gap:8px; color:var(--muted) }
+#users td,#users th,#activity td,#activity th,#lot-table td,#lot-table th { text-align:left; border-bottom:1px solid var(--line); padding:8px 16px 8px 0 } #users .off { color:var(--muted) } .scroll.tall { max-height:440px } .scroll.tall thead th { position:sticky; top:0; background:var(--paper) }
+dialog::backdrop { background:#10231c88 } #user-dialog { width:min(560px,94vw); max-height:92vh } #user-dialog .row input { flex:1; min-width:0 } #user-dialog fieldset { margin:0 } dialog form p { margin:0 }
+#toasts { position:fixed; right:18px; bottom:18px; z-index:2000; display:grid; gap:8px } .toast { margin:0; background:#1d2a26; color:#fff; padding:11px 16px; border-radius:6px }
+/* traceability dashboard */
+#dash { overflow:auto; padding:18px 22px } #dash-cards>h2 { font-size:20px; margin:0 0 14px } #to-dash { width:100%; text-align:left; margin-bottom:12px } #to-dash[aria-current=true] { border-color:var(--green); font-weight:600 } #trace-map { height:440px; margin-top:12px; background:#dfe6e2 } #map-key { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; padding-bottom:7px }
+#lot-table th button { border:0; background:none; padding:0; color:var(--muted); font-weight:600; white-space:nowrap } #lot-table .link { margin:0; padding:0 } #card-theat .chart,#card-tbox .chart { height:400px } .picture { float:right; margin:0 0 0 12px; padding:0; font-size:13px } .waiting { padding:10px 14px; border-left:4px solid #e2a92c; background:#fff }
+@media (max-width:1100px) { #trace { grid-template-columns:260px minmax(0,1fr) } .cards { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:820px) { body { height:auto; min-height:100dvh } header nav { order:5; width:100%; overflow-x:auto } .tools { flex:1; justify-content:flex-end; min-width:0 } h1 span { display:none } .tools { flex-basis:100% } #project { flex:1; max-width:none } #home,#admin,#dash { padding:14px } #user-menu summary { max-width:130px } }
+
+/* summary on the left, chart on the right */
+.split { display:grid; grid-template-columns:minmax(230px,300px) minmax(0,1fr); gap:10px 28px; align-items:start; margin-top:4px } .story { padding:12px 0 12px 14px; border-left:4px solid var(--green) } .insight p { margin:0 0 10px; font-size:15px; line-height:1.45 } .insight p:first-child { font-size:17px; font-weight:600; line-height:1.35 }
+.story .note { margin:0; padding-top:10px; border-top:1px solid var(--line); font-size:13px } .insight:empty+.note { border:0; padding-top:0 } .split .chart,.split #trace-map { margin-top:0 } .split .picture-area { min-width:0 }
+@media (min-width:1900px) { #cards,.cards { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:1000px) { .split { grid-template-columns:minmax(0,1fr) } }

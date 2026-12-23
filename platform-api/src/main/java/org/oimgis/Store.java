@@ -226,13 +226,16 @@ final class Store extends Db {
 
     // ---- reviews
 
-    void addReview(UUID plotId, String decision, String interpreter, String note) {
-        int rows = update("""
+    /** Returns the plot's code. */
+    String addReview(UUID plotId, String decision, String interpreter, String note) {
+        List<String> codes = query("""
                 INSERT INTO review (plot_id, run_id, decision, interpreter, note)
                 SELECT p.id, r.id, ?, ?, ? FROM plot p
                 JOIN LATERAL (SELECT id FROM run WHERE project_id = p.project_id AND status = 'completed'
                               ORDER BY cycle DESC LIMIT 1) r ON true
-                WHERE p.id = ?""", decision, interpreter, note, plotId);
-        if (rows == 0) throw new ApiException(409, "not_analysed", "Unknown plot, or its project has no completed analysis");
+                WHERE p.id = ? RETURNING (SELECT plot_code FROM plot WHERE id = plot_id)""", rs -> rs.getString(1),
+                decision, interpreter, note, plotId);
+        if (codes.isEmpty()) throw new ApiException(409, "not_analysed", "Unknown plot, or its project has no completed analysis");
+        return codes.get(0);
     }
 }

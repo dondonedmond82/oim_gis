@@ -58,7 +58,7 @@ function lotForm(lot) {
       text('description', v.description || '', true, 300), field('hsCode', el('input', { value: v.hsCode || '', pattern: '\\d{4,10}', title: t('hsHelp'), maxLength: 10 })),
       field('origin', countries(v.origin)), field('destination', countries(v.destination)),
       text('exporter', v.exporter), text('buyer', v.buyer), date('harvestFrom', v.harvestFrom), date('harvestTo', v.harvestTo),
-      text('legalRef', v.legalRef, false, 500), text('actor', remember('actor') || '', true, 120)),
+      text('legalRef', v.legalRef, false, 500)),
     el('h3', { textContent: t('lotPlots') }), el('p', { className: 'note', textContent: t('lotPlotsHelp') }),
     el('div', { className: 'controls' }, filter, el('button', { type: 'button', textContent: t('selectAll'), onclick: () => setAll(true) }), el('button', { type: 'button', textContent: t('selectNone'), onclick: () => setAll(false) }), total),
     el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['', t('plotCode'), 'ha', t('result'), 'kg'].map(h => el('th', { textContent: h })))), el('tbody', {}, ...rows.map(r => r.row)))),
@@ -70,9 +70,9 @@ function lotForm(lot) {
     body.plots = rows.filter(r => r.box.checked).map(r => ({ plotId: r.id, quantityKg: Number(r.qty.value) }));
     if (!body.plots.length) throw new Error(t('no_lot_plots'));
     const saved = await api(lot?.id ? `/lots/${lot.id}/revise` : `/projects/${state.project.id}/lots`, body);
-    remember('actor', body.actor);
     trace.editing = null;
     await loadLots(saved);
+    toast(t('lotSaved', saved.code));
   });
   return form;
 }
@@ -102,10 +102,11 @@ function nextAction(lot) {
     if (!form.reportValidity()) return;
     const body = Object.fromEntries(new FormData(form));
     await api(`/lots/${lot.id}/${step}`, body);
-    remember('actor', body.actor);
     await loadLots(lot);
   });
-  const form = el('form', { className: 'lot-form' }), who = text('actor', remember('actor') || '', true, 120);
+  const form = el('form', { className: 'lot-form' }), who = el('p', { className: 'muted', textContent: t('signedAs', state.me.fullName) });
+  const right = { checked: 'validate_lots', validated: 'export_lots', exported: null }[lot.status] ?? 'prepare_lots';
+  if (lot.status !== 'exported' && !can(right)) return el('p', { className: 'waiting', textContent: t(`wait_${right}`) });
   const note = field('note', el('textarea', { rows: 2, maxLength: 2000 }));
   const main = (label, step) => { const b = el('button', { className: 'primary', textContent: t(label) }); form.onsubmit = send(step, form); return b; };
   if (['draft', 'blocked', 'rejected'].includes(lot.status)) {
@@ -143,10 +144,14 @@ function drawLot() {
 }
 
 function drawTrace() {
-  if (!state.project) { $('no-lots').hidden = false; $('lots').replaceChildren(); $('lot').replaceChildren(); importable(false); return; }
+  if (!state.project) { $('no-lots').hidden = false; $('lots').replaceChildren(); $('lot').replaceChildren(); importable(false); $('dash').hidden = false; $('dash-empty').hidden = false; $('dash-cards').hidden = true; $('lot').hidden = true; return; }
   drawLots();
+  const board = !trace.editing && !trace.lot;
+  $('dash').hidden = !board; $('lot').hidden = board;
+  $('to-dash').setAttribute('aria-current', String(board));
+  if (board) { traced(loadDash)(); return; }
   if (trace.editing) $('lot').replaceChildren(lotForm(trace.editing === 'new' ? null : trace.editing));
-  else if (trace.lot) drawLot(); else $('lot').replaceChildren();
+  else drawLot();
 }
 
 async function openLot(id) {
@@ -196,7 +201,7 @@ $('lot-file').onchange = traced(async () => {
   const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
   trace.editing = { ...lot, file: file.name.slice(0, 200), fileHash: digest };
   drawTrace();
-  $('lot').querySelector('[name=actor]').focus();
+  $('lot').querySelector('.primary').scrollIntoView({ block: 'nearest' });
 });
 $('lot-template').onclick = () => {
   const blob = new Blob([lotTemplate(state.plots.map(f => ({ code: f.properties.plotCode, kg: f.properties.harvestKg })))], { type: 'text/csv' });
@@ -204,4 +209,5 @@ $('lot-template').onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
+$('to-dash').onclick = () => { traceSay(''); trace.lot = null; trace.editing = null; drawTrace(); };
 $('new-lot').onclick = () => { traceSay(''); trace.editing = 'new'; drawTrace(); $('lot').querySelector('input').focus(); };
