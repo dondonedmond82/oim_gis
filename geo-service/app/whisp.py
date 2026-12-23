@@ -7,6 +7,9 @@ import uuid
 from typing import Any, Protocol
 
 import httpx
+from shapely.geometry import shape
+
+from .checks import area_ha
 
 EXTERNAL_ID = "external_id"
 RISK_FIELDS = ("risk_pcrop", "risk_acrop", "risk_timber")
@@ -135,6 +138,22 @@ class DemoWhisp:
             EXTERNAL_ID: str(plot["id"]),
             "Ind_01_treecover": yn(tree), "Ind_02_commodities": yn(crop),
             "Ind_03_disturbance_before_2020": yn(before), "Ind_04_disturbance_after_2020": yn(after),
+            **DemoWhisp._invent_areas(plot, digest, tree, crop, after),
             "risk_pcrop": pcrop, "risk_acrop": acrop, "risk_timber": acrop, "demo": True,
         }
         return normalise({"properties": props})
+
+    @staticmethod
+    def _invent_areas(plot: dict, digest: bytes, tree: bool, crop: bool, after: bool) -> dict:
+        """Invented hectares under a few real Whisp column names, so the charts have something to draw."""
+        total = area_ha(shape(plot["geometry"]))
+        cover = 0.35 + digest[4] / 400 if tree else digest[4] / 2600
+        part = lambda b, spread=0.12: max(0.0, min(1.0, cover + (b / 255 - 0.5) * 2 * spread))  # noqa: E731
+        return {
+            "EUFO_2020": round(total * part(digest[5]), 3),
+            "GFC_TC_2020": round(total * part(digest[6]), 3),
+            "ESA_TC_2020": round(total * part(digest[7], 0.2), 3),
+            "TMF_undist": round(total * cover * digest[8] / 255, 3),
+            "GFC_loss_after_2020": round(total * cover * (0.1 + digest[9] / 640), 3) if after else 0.0,
+            "Cocoa_ETH": round(total * (0.2 + digest[10] / 400), 3) if crop else 0.0,
+        }

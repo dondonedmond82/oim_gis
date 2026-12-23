@@ -2,6 +2,7 @@ package org.oimgis;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -40,6 +41,11 @@ final class GeoClient {
 
     JsonNode agreement(ArrayNode rows) {
         return post("/stats/agreement", rows);
+    }
+
+    /** kind: overview, regression or clusters. */
+    JsonNode analytics(String kind, ObjectNode body) {
+        return post("/analytics/" + kind, body);
     }
 
     private JsonNode get(String path) {

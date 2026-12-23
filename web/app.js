@@ -5,7 +5,7 @@ const COLOURS = { high: 'var(--high)', more_info_needed: 'var(--info)', low: 'va
 const DASHES = { high: null, more_info_needed: '7 5', low: null, not_analysed: '2 5' }; // not by colour alone
 
 const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
-const state = { lang: remember('lang') || 'fr', project: null, plots: [], runs: [], summary: null, selected: null, polling: null };
+const state = { lang: remember('lang') || 'fr', project: null, plots: [], runs: [], summary: null, selected: null, polling: null, groups: null };
 
 const t = (key, ...args) => (TEXT[state.lang][key] ?? key).replace(/\{(\d)\}/g, (_, i) => args[i]);
 const number = (n, digits = 1) => Number(n).toLocaleString(state.lang, { maximumFractionDigits: digits });
@@ -37,6 +37,7 @@ let layerControl, plotLayer;
 
 function style(f) {
   const chosen = f.id === state.selected;
+  if (state.groups) return { color: groupLook(state.groups.assignments[f.id] ?? 0).color, weight: chosen ? 6 : 3, dashArray: null, fillOpacity: .45 };
   return { color: getComputedStyle(document.documentElement).getPropertyValue(COLOURS[riskOf(f)].slice(4, -1)).trim(),
     weight: chosen ? 6 : 3, dashArray: DASHES[riskOf(f)], fillOpacity: .3 };
 }
@@ -44,9 +45,21 @@ function drawMap(fit) {
   plotLayer?.remove();
   plotLayer = L.geoJSON(state.plots, {
     style, pointToLayer: (f, at) => L.circleMarker(at, { radius: 8 }),
-    onEachFeature: (f, l) => l.bindTooltip(document.createTextNode(`${f.properties.plotCode} · ${t(riskOf(f))}`).textContent.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)).on('click', () => select(f.id))
+    onEachFeature: (f, l) => l.bindTooltip(document.createTextNode(`${f.properties.plotCode} · ${state.groups ? groupName(state.groups.assignments[f.id] ?? 0) : t(riskOf(f))}`).textContent.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)).on('click', () => select(f.id))
   }).addTo(map);
   if (fit && state.plots.length) map.fitBounds(plotLayer.getBounds(), { padding: [30, 30], maxZoom: 16 });
+}
+
+/** Colours the map by the groups found on the Analysis page; null goes back to risk. */
+function showGroups(groups) {
+  state.groups = groups;
+  $('groups-bar').hidden = !groups;
+  if (!groups) return;
+  $('groups-bar').replaceChildren(el('b', { textContent: t('groupsShown') }), ...groups.groups.slice(0, 7).map(g => {
+    const key = el('span', { className: 'key' });
+    key.style.setProperty('--c', groupLook(g.group).color);
+    return el('span', {}, key, `${groupName(g.group)} (${g.plots})`);
+  }), el('button', { textContent: t('backToRisk'), onclick: () => { showGroups(null); drawMap(); } }));
 }
 
 // ---- panels
@@ -142,7 +155,7 @@ async function refresh(fit = false) {
     clearTimeout(state.polling);
     if (active) { say(t('running')); state.polling = setTimeout(guard(watch), 3000); }
   }
-  drawMap(fit); drawPanels(); drawDetail();
+  showGroups(null); drawMap(fit); drawPanels(); drawDetail(); analysisChanged(true);
 }
 async function watch() {
   const p = state.project, runs = await api(`/projects/${p.id}/runs`);
@@ -166,7 +179,7 @@ async function loadProjects(id) {
   await open(all.find(p => p.id === (id || remember('project'))) || all[0] || null);
 }
 
-$('lang').onclick = () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; remember('lang', state.lang); say(''); drawText(); drawMap(); drawPanels(); drawDetail(); };
+$('lang').onclick = () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; remember('lang', state.lang); say(''); drawText(); showGroups(state.groups); drawMap(); drawPanels(); drawDetail(); analysisChanged(false); };
 $('new-project').onclick = () => { $('name').value = ''; $('project-dialog').returnValue = ''; $('project-dialog').showModal(); };
 $('project-dialog').onclose = guard(async () => {
   if ($('project-dialog').returnValue !== 'ok') return;
@@ -187,9 +200,11 @@ $('analyse').onclick = guard(async () => {
   try { await api(`/projects/${state.project.id}/runs`, {}); } finally { await refresh(); }
 });
 
-drawText();
-guard(async () => {
+window.addEventListener('DOMContentLoaded', () => {
+  drawText();
+  guard(async () => {
   state.mode = await api('/status').then(s => s.mode, () => null);
   $('demo').hidden = state.mode !== 'demo';
   await loadProjects();
 })();
+});

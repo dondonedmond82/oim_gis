@@ -44,6 +44,9 @@ public final class App {
                 .on("GET", "/api/projects/{id}/runs", (id, b) -> json(200, store.runs(store.project(id).id())))
                 .on("POST", "/api/projects/{id}/runs", (id, b) -> app.startRun(id))
                 .on("GET", "/api/projects/{id}/summary", (id, b) -> app.summary(id))
+                .on("GET", "/api/projects/{id}/analytics", (id, b) -> app.overview(id))
+                .on("POST", "/api/projects/{id}/analytics/regression", (id, b) -> app.analytics(id, "regression", b))
+                .on("POST", "/api/projects/{id}/analytics/clusters", (id, b) -> app.analytics(id, "clusters", b))
                 .on("GET", "/api/projects/{id}/export.csv", (id, b) -> app.csv(id))
                 .on("GET", "/api/projects/{id}/export.geojson", (id, b) ->
                         file("application/geo+json", app.collection(id).toString(), "plots.geojson"))
@@ -140,6 +143,21 @@ public final class App {
         out.set("changes", changes);
         out.set("agreement", geo.agreement(reviewed));
         return json(200, out);
+    }
+
+    private Web.Reply overview(UUID id) {
+        ObjectNode out = (ObjectNode) analyticsNode(id, "overview", Json.object());
+        out.set("history", store.history(store.project(id)));
+        return json(200, out);
+    }
+
+    private Web.Reply analytics(UUID id, String kind, JsonNode options) {
+        return json(200, analyticsNode(id, kind, (ObjectNode) options));
+    }
+
+    private JsonNode analyticsNode(UUID id, String kind, ObjectNode body) {
+        body.set("rows", store.features(store.project(id), true)); // always from the database, never from the browser
+        return geo.analytics(kind, body);
     }
 
     private Web.Reply review(UUID plotId, JsonNode body) {

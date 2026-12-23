@@ -7,6 +7,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from . import analytics
+from .analytics import AnalyticsError
 from .checks import check_collection
 from .stats import agreement
 from .whisp import DemoWhisp, WhispApi, WhispBackend, WhispError
@@ -37,9 +39,30 @@ class Reviewed(BaseModel):
     decision: Literal["forest_loss", "no_forest_loss", "unclear"]
 
 
+class Rows(BaseModel):
+    rows: list[dict[str, Any]]
+
+
+class RegressionIn(Rows):
+    x: str
+    y: str
+
+
+class ClustersIn(Rows):
+    method: Literal["kmeans", "hierarchical", "spatial"]
+    variables: list[str] = Field(default=[], max_length=10)
+    k: int | None = Field(default=None, ge=2, le=analytics.MAX_CLUSTERS)
+    distanceKm: float = Field(default=1.0, gt=0, le=500)
+
+
 @app.exception_handler(WhispError)
 async def whisp_error(_request, exc: WhispError) -> JSONResponse:
     return JSONResponse({"code": exc.code, "message": exc.message}, status_code=exc.status)
+
+
+@app.exception_handler(AnalyticsError)
+async def analytics_error(_request, exc: AnalyticsError) -> JSONResponse:
+    return JSONResponse({"code": exc.code, "message": exc.message}, status_code=422)
 
 
 @app.get("/health")
@@ -68,3 +91,19 @@ async def job(token: str) -> dict:
 @app.post("/stats/agreement")
 async def stats(rows: list[Reviewed]) -> dict:
     return agreement([r.model_dump() for r in rows])
+
+
+# Plain "def": these are CPU work, so FastAPI runs them in a thread and Whisp polling is not held up.
+@app.post("/analytics/overview")
+def overview(body: Rows) -> dict:
+    return analytics.overview(body.rows)
+
+
+@app.post("/analytics/regression")
+def regression(body: RegressionIn) -> dict:
+    return analytics.regression(body.rows, body.x, body.y)
+
+
+@app.post("/analytics/clusters")
+def clusters(body: ClustersIn) -> dict:
+    return analytics.clusters(body.rows, body.method, body.variables, body.k, body.distanceKm)

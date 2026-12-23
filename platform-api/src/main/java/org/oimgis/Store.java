@@ -82,6 +82,11 @@ final class Store {
 
     /** Every plot with its latest result, the previous cycle's result and the latest human review. */
     ArrayNode features(Project project) {
+        return features(project, false);
+    }
+
+    /** With details: also the user's own attributes and every column Whisp returned. Large, so only for statistics. */
+    ArrayNode features(Project project, boolean details) {
         // Demo and real cycles are never compared with each other.
         String sql = """
                 WITH cur AS (
@@ -93,6 +98,7 @@ final class Store {
                 )
                 SELECT p.id, p.plot_code, p.area_ha, p.issues, ST_AsGeoJSON(p.geom, 7) AS g,
                        cur.mode, cur.cycle, cur.finished_at, rc.RISK AS risk, rp.RISK AS previous_risk, rc.indicators,
+                       p.attributes, rc.raw,
                        rv.decision, rv.interpreter, rv.note, rv.created_at AS reviewed_at
                 FROM plot p
                 LEFT JOIN cur ON true
@@ -125,6 +131,10 @@ final class Store {
                     .put("reviewedAt", rs.getString("reviewed_at"));
             p.set("issues", Json.parse(rs.getString("issues")));
             p.set("indicators", Json.parse(rs.getString("indicators")));
+            if (details) {
+                p.set("attributes", Json.parse(rs.getString("attributes")));
+                p.set("raw", Json.parse(rs.getString("raw")));
+            }
             return null;
         }, project.id(), project.id(), project.id());
         return out;
@@ -200,6 +210,22 @@ final class Store {
             n.put("plotCount", (Integer) rs.getObject("plot_count"));
             return null;
         }, projectId);
+        return out;
+    }
+
+    /** Plots and hectares per risk level for each completed cycle, oldest first. */
+    ArrayNode history(Project project) {
+        ArrayNode out = Json.array();
+        query("""
+                SELECT r.cycle, coalesce(pr.RISK, 'not_analysed') AS risk, count(*) AS plots, sum(p.area_ha) AS area
+                FROM run r JOIN plot_result pr ON pr.run_id = r.id JOIN plot p ON p.id = pr.plot_id
+                WHERE r.project_id = ? AND r.status = 'completed' AND r.mode = (
+                    SELECT mode FROM run WHERE project_id = ? AND status = 'completed' ORDER BY cycle DESC LIMIT 1)
+                GROUP BY 1, 2 ORDER BY 1, 2""".replace("RISK", project.commodity().riskColumn), rs -> {
+            out.addObject().put("cycle", rs.getInt("cycle")).put("risk", rs.getString("risk"))
+                    .put("plots", rs.getInt("plots")).put("areaHa", rs.getDouble("area"));
+            return null;
+        }, project.id(), project.id());
         return out;
     }
 

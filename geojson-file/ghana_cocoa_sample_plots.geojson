@@ -1,0 +1,5383 @@
+{
+ "type": "FeatureCollection",
+ "name": "ghana_cocoa_sample_plots",
+ "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-001",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Sefwi-wiawso",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amazonia",
+    "planting_year": 2003,
+    "tree_age_years": 23,
+    "tree_density_per_ha": 1325,
+    "shade_cover_pct": 24,
+    "shade_trees_per_ha": 16,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 13.3,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 600,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-17",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 444
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.522568,
+       6.305096
+      ],
+      [
+       -2.522887,
+       6.305218
+      ],
+      [
+       -2.523215,
+       6.305143
+      ],
+      [
+       -2.523428,
+       6.304839
+      ],
+      [
+       -2.523299,
+       6.304477
+      ],
+      [
+       -2.522958,
+       6.304361
+      ],
+      [
+       -2.522603,
+       6.30442
+      ],
+      [
+       -2.522496,
+       6.304761
+      ],
+      [
+       -2.522568,
+       6.305096
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-002",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Sefwi-wiawso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 2000,
+    "tree_age_years": 26,
+    "tree_density_per_ha": 1262,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 6.6,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 509,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-27",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 350
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.517422,
+       6.305181
+      ],
+      [
+       -2.517566,
+       6.305343
+      ],
+      [
+       -2.517743,
+       6.305526
+      ],
+      [
+       -2.51801,
+       6.305496
+      ],
+      [
+       -2.518141,
+       6.30527
+      ],
+      [
+       -2.518309,
+       6.30505
+      ],
+      [
+       -2.518141,
+       6.304831
+      ],
+      [
+       -2.51797,
+       6.304666
+      ],
+      [
+       -2.517741,
+       6.30471
+      ],
+      [
+       -2.517452,
+       6.304677
+      ],
+      [
+       -2.517365,
+       6.304944
+      ],
+      [
+       -2.517422,
+       6.305181
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-003",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Sefwi-wiawso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 1994,
+    "tree_age_years": 32,
+    "tree_density_per_ha": 1301,
+    "shade_cover_pct": 6,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 9.3,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 448,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-16",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 345
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.513651,
+       6.305128
+      ],
+      [
+       -2.513652,
+       6.305416
+      ],
+      [
+       -2.513913,
+       6.30554
+      ],
+      [
+       -2.514143,
+       6.305374
+      ],
+      [
+       -2.514399,
+       6.305314
+      ],
+      [
+       -2.51448,
+       6.305058
+      ],
+      [
+       -2.514422,
+       6.304795
+      ],
+      [
+       -2.514246,
+       6.304565
+      ],
+      [
+       -2.513951,
+       6.304506
+      ],
+      [
+       -2.513764,
+       6.304736
+      ],
+      [
+       -2.513609,
+       6.304905
+      ],
+      [
+       -2.513651,
+       6.305128
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-004",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Sefwi-wiawso",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Mixed",
+    "planting_year": 2018,
+    "tree_age_years": 8,
+    "tree_density_per_ha": 924,
+    "shade_cover_pct": 43,
+    "shade_trees_per_ha": 22,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 17.0,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 508,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-01",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 2017
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.521568,
+       6.309288
+      ],
+      [
+       -2.521985,
+       6.309839
+      ],
+      [
+       -2.52264,
+       6.309934
+      ],
+      [
+       -2.52332,
+       6.309866
+      ],
+      [
+       -2.523704,
+       6.309273
+      ],
+      [
+       -2.52348,
+       6.308652
+      ],
+      [
+       -2.52331,
+       6.307988
+      ],
+      [
+       -2.522627,
+       6.308139
+      ],
+      [
+       -2.522004,
+       6.30808
+      ],
+      [
+       -2.521581,
+       6.3086
+      ],
+      [
+       -2.521568,
+       6.309288
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-005",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Sefwi-wiawso",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Mixed",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 1192,
+    "shade_cover_pct": 47,
+    "shade_trees_per_ha": 20,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 18.7,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 149,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-10",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 115
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.517675,
+       6.309519
+      ],
+      [
+       -2.517783,
+       6.309745
+      ],
+      [
+       -2.518036,
+       6.309839
+      ],
+      [
+       -2.518322,
+       6.309789
+      ],
+      [
+       -2.518458,
+       6.309535
+      ],
+      [
+       -2.518483,
+       6.309272
+      ],
+      [
+       -2.518296,
+       6.309101
+      ],
+      [
+       -2.518127,
+       6.308962
+      ],
+      [
+       -2.517884,
+       6.308916
+      ],
+      [
+       -2.517643,
+       6.309036
+      ],
+      [
+       -2.517497,
+       6.309287
+      ],
+      [
+       -2.517675,
+       6.309519
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-006",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Sefwi-wiawso",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 1156,
+    "shade_cover_pct": 28,
+    "shade_trees_per_ha": 12,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 16.9,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 286,
+    "certification": "None",
+    "land_tenure": "Owner",
+    "survey_date": "2026-11-13",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 380
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.512962,
+       6.309407
+      ],
+      [
+       -2.513092,
+       6.309771
+      ],
+      [
+       -2.513474,
+       6.309717
+      ],
+      [
+       -2.513722,
+       6.309549
+      ],
+      [
+       -2.514078,
+       6.309422
+      ],
+      [
+       -2.51407,
+       6.309053
+      ],
+      [
+       -2.513971,
+       6.308685
+      ],
+      [
+       -2.513632,
+       6.308479
+      ],
+      [
+       -2.513313,
+       6.308728
+      ],
+      [
+       -2.513006,
+       6.308798
+      ],
+      [
+       -2.512825,
+       6.309092
+      ],
+      [
+       -2.512962,
+       6.309407
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-007",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Juaboso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2011,
+    "tree_age_years": 15,
+    "tree_density_per_ha": 945,
+    "shade_cover_pct": 2,
+    "shade_trees_per_ha": 0,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 6.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 778,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-16",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 895
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.916157,
+       6.428048
+      ],
+      [
+       -2.9167,
+       6.428123
+      ],
+      [
+       -2.917237,
+       6.428136
+      ],
+      [
+       -2.91736,
+       6.42758
+      ],
+      [
+       -2.917041,
+       6.427164
+      ],
+      [
+       -2.916521,
+       6.427069
+      ],
+      [
+       -2.91631,
+       6.427521
+      ],
+      [
+       -2.916157,
+       6.428048
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-008",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Juaboso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2013,
+    "tree_age_years": 13,
+    "tree_density_per_ha": 1167,
+    "shade_cover_pct": 5,
+    "shade_trees_per_ha": 1,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 13.5,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 502,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-10",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 924
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.910302,
+       6.427951
+      ],
+      [
+       -2.910523,
+       6.428376
+      ],
+      [
+       -2.910925,
+       6.428637
+      ],
+      [
+       -2.91141,
+       6.428582
+      ],
+      [
+       -2.911692,
+       6.428209
+      ],
+      [
+       -2.911715,
+       6.427793
+      ],
+      [
+       -2.911585,
+       6.427407
+      ],
+      [
+       -2.911206,
+       6.427274
+      ],
+      [
+       -2.910823,
+       6.427287
+      ],
+      [
+       -2.910421,
+       6.427486
+      ],
+      [
+       -2.910302,
+       6.427951
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-009",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Juaboso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2000,
+    "tree_age_years": 26,
+    "tree_density_per_ha": 1247,
+    "shade_cover_pct": 5,
+    "shade_trees_per_ha": 4,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 11.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 281,
+    "certification": "None",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-04",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 282
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.906745,
+       6.427997
+      ],
+      [
+       -2.907124,
+       6.428258
+      ],
+      [
+       -2.907491,
+       6.427978
+      ],
+      [
+       -2.90756,
+       6.427573
+      ],
+      [
+       -2.907331,
+       6.427191
+      ],
+      [
+       -2.906802,
+       6.427098
+      ],
+      [
+       -2.906496,
+       6.427568
+      ],
+      [
+       -2.906745,
+       6.427997
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-010",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Juaboso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 1996,
+    "tree_age_years": 30,
+    "tree_density_per_ha": 862,
+    "shade_cover_pct": 6,
+    "shade_trees_per_ha": 0,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 5.1,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 385,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-24",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 301
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.916003,
+       6.431928
+      ],
+      [
+       -2.916248,
+       6.432078
+      ],
+      [
+       -2.916452,
+       6.432251
+      ],
+      [
+       -2.916711,
+       6.432168
+      ],
+      [
+       -2.916908,
+       6.431994
+      ],
+      [
+       -2.916963,
+       6.431737
+      ],
+      [
+       -2.91693,
+       6.431455
+      ],
+      [
+       -2.916652,
+       6.431385
+      ],
+      [
+       -2.916431,
+       6.431383
+      ],
+      [
+       -2.916205,
+       6.431444
+      ],
+      [
+       -2.915981,
+       6.431629
+      ],
+      [
+       -2.916003,
+       6.431928
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-011",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Juaboso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amazonia",
+    "planting_year": 2000,
+    "tree_age_years": 26,
+    "tree_density_per_ha": 1065,
+    "shade_cover_pct": 0,
+    "shade_trees_per_ha": 1,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 10.7,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 489,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-18",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 323
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.910788,
+       6.432551
+      ],
+      [
+       -2.910962,
+       6.432837
+      ],
+      [
+       -2.911292,
+       6.432764
+      ],
+      [
+       -2.911489,
+       6.432544
+      ],
+      [
+       -2.911577,
+       6.432262
+      ],
+      [
+       -2.91144,
+       6.431971
+      ],
+      [
+       -2.911129,
+       6.431985
+      ],
+      [
+       -2.910832,
+       6.431995
+      ],
+      [
+       -2.910777,
+       6.432287
+      ],
+      [
+       -2.910788,
+       6.432551
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WN-012",
+    "country": "Ghana",
+    "region": "Western North",
+    "district": "Juaboso",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 1988,
+    "tree_age_years": 38,
+    "tree_density_per_ha": 879,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 2,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 11.7,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 292,
+    "certification": "Organic",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-28",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 852
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.907022,
+       6.432691
+      ],
+      [
+       -2.907509,
+       6.432965
+      ],
+      [
+       -2.908113,
+       6.433171
+      ],
+      [
+       -2.908574,
+       6.432695
+      ],
+      [
+       -2.908907,
+       6.432012
+      ],
+      [
+       -2.908256,
+       6.431611
+      ],
+      [
+       -2.907723,
+       6.431215
+      ],
+      [
+       -2.907226,
+       6.431654
+      ],
+      [
+       -2.906928,
+       6.432123
+      ],
+      [
+       -2.907022,
+       6.432691
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-001",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi West",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 1988,
+    "tree_age_years": 38,
+    "tree_density_per_ha": 1228,
+    "shade_cover_pct": 0,
+    "shade_trees_per_ha": 0,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 1.9,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 268,
+    "certification": "None",
+    "land_tenure": "Owner",
+    "survey_date": "2026-11-07",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 318
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.493733,
+       5.745292
+      ],
+      [
+       -2.493963,
+       5.745481
+      ],
+      [
+       -2.494241,
+       5.745591
+      ],
+      [
+       -2.494576,
+       5.745552
+      ],
+      [
+       -2.494771,
+       5.745268
+      ],
+      [
+       -2.494784,
+       5.744937
+      ],
+      [
+       -2.494697,
+       5.744588
+      ],
+      [
+       -2.494361,
+       5.744455
+      ],
+      [
+       -2.494053,
+       5.744571
+      ],
+      [
+       -2.49373,
+       5.744661
+      ],
+      [
+       -2.493727,
+       5.744997
+      ],
+      [
+       -2.493733,
+       5.745292
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-002",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi West",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2008,
+    "tree_age_years": 18,
+    "tree_density_per_ha": 1172,
+    "shade_cover_pct": 35,
+    "shade_trees_per_ha": 18,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 9.8,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 717,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-10-12",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1643
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.488434,
+       5.744727
+      ],
+      [
+       -2.488518,
+       5.745154
+      ],
+      [
+       -2.488803,
+       5.745582
+      ],
+      [
+       -2.489325,
+       5.745588
+      ],
+      [
+       -2.48974,
+       5.745327
+      ],
+      [
+       -2.490091,
+       5.744952
+      ],
+      [
+       -2.489782,
+       5.744513
+      ],
+      [
+       -2.489589,
+       5.744205
+      ],
+      [
+       -2.489262,
+       5.743973
+      ],
+      [
+       -2.488826,
+       5.743992
+      ],
+      [
+       -2.488567,
+       5.744339
+      ],
+      [
+       -2.488434,
+       5.744727
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-003",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi West",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2013,
+    "tree_age_years": 13,
+    "tree_density_per_ha": 1315,
+    "shade_cover_pct": 40,
+    "shade_trees_per_ha": 15,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 15.0,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 459,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-22",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 529
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.484185,
+       5.744965
+      ],
+      [
+       -2.484313,
+       5.745227
+      ],
+      [
+       -2.484537,
+       5.745375
+      ],
+      [
+       -2.484797,
+       5.745431
+      ],
+      [
+       -2.485141,
+       5.745425
+      ],
+      [
+       -2.485338,
+       5.745126
+      ],
+      [
+       -2.485348,
+       5.74476
+      ],
+      [
+       -2.485155,
+       5.744437
+      ],
+      [
+       -2.484779,
+       5.744492
+      ],
+      [
+       -2.484491,
+       5.744476
+      ],
+      [
+       -2.484216,
+       5.744643
+      ],
+      [
+       -2.484185,
+       5.744965
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-004",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi West",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2015,
+    "tree_age_years": 11,
+    "tree_density_per_ha": 1028,
+    "shade_cover_pct": 6,
+    "shade_trees_per_ha": 6,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 8.0,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 605,
+    "certification": "Fairtrade",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-27",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1332
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.492767,
+       5.749533
+      ],
+      [
+       -2.493205,
+       5.750204
+      ],
+      [
+       -2.493965,
+       5.750319
+      ],
+      [
+       -2.494361,
+       5.749737
+      ],
+      [
+       -2.494448,
+       5.749065
+      ],
+      [
+       -2.493823,
+       5.748823
+      ],
+      [
+       -2.49321,
+       5.748914
+      ],
+      [
+       -2.492767,
+       5.749533
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-005",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi West",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Amazonia",
+    "planting_year": 1994,
+    "tree_age_years": 32,
+    "tree_density_per_ha": 1059,
+    "shade_cover_pct": 38,
+    "shade_trees_per_ha": 15,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 15.5,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 401,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-28",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 468
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.488671,
+       5.749114
+      ],
+      [
+       -2.489009,
+       5.749262
+      ],
+      [
+       -2.48931,
+       5.749347
+      ],
+      [
+       -2.489707,
+       5.749311
+      ],
+      [
+       -2.48976,
+       5.748917
+      ],
+      [
+       -2.489836,
+       5.748526
+      ],
+      [
+       -2.489492,
+       5.748325
+      ],
+      [
+       -2.489157,
+       5.748348
+      ],
+      [
+       -2.488795,
+       5.748391
+      ],
+      [
+       -2.488724,
+       5.748749
+      ],
+      [
+       -2.488671,
+       5.749114
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-006",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi West",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amazonia",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 1254,
+    "shade_cover_pct": 11,
+    "shade_trees_per_ha": 8,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 11.7,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 60,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-11-21",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 73
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.484409,
+       5.749501
+      ],
+      [
+       -2.484474,
+       5.749908
+      ],
+      [
+       -2.484875,
+       5.750025
+      ],
+      [
+       -2.485166,
+       5.749772
+      ],
+      [
+       -2.485487,
+       5.74962
+      ],
+      [
+       -2.485441,
+       5.749269
+      ],
+      [
+       -2.485292,
+       5.748977
+      ],
+      [
+       -2.484993,
+       5.748761
+      ],
+      [
+       -2.484649,
+       5.748899
+      ],
+      [
+       -2.484329,
+       5.749121
+      ],
+      [
+       -2.484409,
+       5.749501
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-007",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi Central",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Mixed",
+    "planting_year": 2005,
+    "tree_age_years": 21,
+    "tree_density_per_ha": 1024,
+    "shade_cover_pct": 15,
+    "shade_trees_per_ha": 5,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 12.0,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 576,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-11-16",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 759
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.264433,
+       5.73633
+      ],
+      [
+       -2.264818,
+       5.736442
+      ],
+      [
+       -2.265088,
+       5.736738
+      ],
+      [
+       -2.265467,
+       5.736614
+      ],
+      [
+       -2.265542,
+       5.73623
+      ],
+      [
+       -2.265704,
+       5.735929
+      ],
+      [
+       -2.265559,
+       5.735601
+      ],
+      [
+       -2.265208,
+       5.73557
+      ],
+      [
+       -2.264916,
+       5.735487
+      ],
+      [
+       -2.264629,
+       5.735643
+      ],
+      [
+       -2.264476,
+       5.735945
+      ],
+      [
+       -2.264433,
+       5.73633
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-008",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi Central",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amazonia",
+    "planting_year": 2008,
+    "tree_age_years": 18,
+    "tree_density_per_ha": 896,
+    "shade_cover_pct": 1,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 4.8,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 676,
+    "certification": "Fairtrade",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-11",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1315
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.260174,
+       5.736772
+      ],
+      [
+       -2.260643,
+       5.737188
+      ],
+      [
+       -2.261243,
+       5.736927
+      ],
+      [
+       -2.261611,
+       5.736303
+      ],
+      [
+       -2.261114,
+       5.735762
+      ],
+      [
+       -2.260464,
+       5.735731
+      ],
+      [
+       -2.259972,
+       5.736172
+      ],
+      [
+       -2.260174,
+       5.736772
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-009",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi Central",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amazonia",
+    "planting_year": 2019,
+    "tree_age_years": 7,
+    "tree_density_per_ha": 1050,
+    "shade_cover_pct": 7,
+    "shade_trees_per_ha": 9,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 9.3,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 206,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-20",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 136
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.255402,
+       5.735967
+      ],
+      [
+       -2.255542,
+       5.736131
+      ],
+      [
+       -2.255765,
+       5.736319
+      ],
+      [
+       -2.256036,
+       5.736204
+      ],
+      [
+       -2.256145,
+       5.735948
+      ],
+      [
+       -2.256137,
+       5.735705
+      ],
+      [
+       -2.255986,
+       5.735538
+      ],
+      [
+       -2.255832,
+       5.735341
+      ],
+      [
+       -2.2556,
+       5.735433
+      ],
+      [
+       -2.255387,
+       5.73553
+      ],
+      [
+       -2.255352,
+       5.735761
+      ],
+      [
+       -2.255402,
+       5.735967
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-010",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi Central",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Amelonado",
+    "planting_year": 1992,
+    "tree_age_years": 34,
+    "tree_density_per_ha": 1317,
+    "shade_cover_pct": 44,
+    "shade_trees_per_ha": 20,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 16.3,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 104,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-10-08",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 131
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.264322,
+       5.741424
+      ],
+      [
+       -2.264766,
+       5.741631
+      ],
+      [
+       -2.265252,
+       5.741574
+      ],
+      [
+       -2.265537,
+       5.741143
+      ],
+      [
+       -2.265288,
+       5.740726
+      ],
+      [
+       -2.264946,
+       5.74051
+      ],
+      [
+       -2.264468,
+       5.74049
+      ],
+      [
+       -2.26438,
+       5.740957
+      ],
+      [
+       -2.264322,
+       5.741424
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-011",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi Central",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2008,
+    "tree_age_years": 18,
+    "tree_density_per_ha": 1103,
+    "shade_cover_pct": 6,
+    "shade_trees_per_ha": 5,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 10.2,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 637,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-28",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 449
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.260024,
+       5.741098
+      ],
+      [
+       -2.26015,
+       5.741376
+      ],
+      [
+       -2.260447,
+       5.741289
+      ],
+      [
+       -2.260703,
+       5.741249
+      ],
+      [
+       -2.26083,
+       5.74101
+      ],
+      [
+       -2.260724,
+       5.740779
+      ],
+      [
+       -2.260607,
+       5.740568
+      ],
+      [
+       -2.260348,
+       5.740419
+      ],
+      [
+       -2.260082,
+       5.740571
+      ],
+      [
+       -2.259913,
+       5.740824
+      ],
+      [
+       -2.260024,
+       5.741098
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-WE-012",
+    "country": "Ghana",
+    "region": "Western",
+    "district": "Wassa Amenfi Central",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 1993,
+    "tree_age_years": 33,
+    "tree_density_per_ha": 1069,
+    "shade_cover_pct": 1,
+    "shade_trees_per_ha": 0,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 11.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 372,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-21",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 822
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.255418,
+       5.740936
+      ],
+      [
+       -2.255998,
+       5.741125
+      ],
+      [
+       -2.256666,
+       5.741048
+      ],
+      [
+       -2.256835,
+       5.740387
+      ],
+      [
+       -2.256476,
+       5.73993
+      ],
+      [
+       -2.25604,
+       5.739444
+      ],
+      [
+       -2.25542,
+       5.739739
+      ],
+      [
+       -2.255375,
+       5.74035
+      ],
+      [
+       -2.255418,
+       5.740936
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-001",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Atwima Mponua",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amazonia",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 1121,
+    "shade_cover_pct": 4,
+    "shade_trees_per_ha": 0,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 3.8,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 345,
+    "certification": "Organic",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-02",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 843
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.180325,
+       6.551388
+      ],
+      [
+       -2.180372,
+       6.551928
+      ],
+      [
+       -2.180839,
+       6.552243
+      ],
+      [
+       -2.181356,
+       6.55212
+      ],
+      [
+       -2.18164,
+       6.551762
+      ],
+      [
+       -2.181998,
+       6.551378
+      ],
+      [
+       -2.181758,
+       6.550908
+      ],
+      [
+       -2.1814,
+       6.550479
+      ],
+      [
+       -2.180872,
+       6.550658
+      ],
+      [
+       -2.180447,
+       6.550906
+      ],
+      [
+       -2.180325,
+       6.551388
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-002",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Atwima Mponua",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Amelonado",
+    "planting_year": 2004,
+    "tree_age_years": 22,
+    "tree_density_per_ha": 1340,
+    "shade_cover_pct": 54,
+    "shade_trees_per_ha": 24,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 20.0,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 239,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-11-15",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 843
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.176355,
+       6.551158
+      ],
+      [
+       -2.176568,
+       6.551746
+      ],
+      [
+       -2.17704,
+       6.552192
+      ],
+      [
+       -2.177672,
+       6.552094
+      ],
+      [
+       -2.178159,
+       6.551798
+      ],
+      [
+       -2.178262,
+       6.55127
+      ],
+      [
+       -2.178303,
+       6.550785
+      ],
+      [
+       -2.177925,
+       6.550483
+      ],
+      [
+       -2.177538,
+       6.550166
+      ],
+      [
+       -2.177074,
+       6.550361
+      ],
+      [
+       -2.17647,
+       6.550535
+      ],
+      [
+       -2.176355,
+       6.551158
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-003",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Atwima Mponua",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amelonado",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 1295,
+    "shade_cover_pct": 26,
+    "shade_trees_per_ha": 10,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 12.4,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 285,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-11-12",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 544
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.171542,
+       6.551537
+      ],
+      [
+       -2.171702,
+       6.551924
+      ],
+      [
+       -2.172041,
+       6.552159
+      ],
+      [
+       -2.172445,
+       6.552123
+      ],
+      [
+       -2.172867,
+       6.551956
+      ],
+      [
+       -2.172968,
+       6.5515
+      ],
+      [
+       -2.172859,
+       6.551038
+      ],
+      [
+       -2.172453,
+       6.550771
+      ],
+      [
+       -2.172005,
+       6.550879
+      ],
+      [
+       -2.17152,
+       6.55103
+      ],
+      [
+       -2.171542,
+       6.551537
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-004",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Atwima Mponua",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Amazonia",
+    "planting_year": 2002,
+    "tree_age_years": 24,
+    "tree_density_per_ha": 1205,
+    "shade_cover_pct": 36,
+    "shade_trees_per_ha": 14,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 17.1,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 701,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-21",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 807
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.180628,
+       6.556364
+      ],
+      [
+       -2.180789,
+       6.556612
+      ],
+      [
+       -2.18105,
+       6.556959
+      ],
+      [
+       -2.181393,
+       6.556713
+      ],
+      [
+       -2.181513,
+       6.556407
+      ],
+      [
+       -2.181579,
+       6.556116
+      ],
+      [
+       -2.181423,
+       6.55584
+      ],
+      [
+       -2.181132,
+       6.555578
+      ],
+      [
+       -2.180774,
+       6.555744
+      ],
+      [
+       -2.180444,
+       6.555988
+      ],
+      [
+       -2.180628,
+       6.556364
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-005",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Atwima Mponua",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amazonia",
+    "planting_year": 2008,
+    "tree_age_years": 18,
+    "tree_density_per_ha": 1087,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 5,
+    "fertiliser_kg_per_ha": 100,
+    "black_pod_pct": 7.4,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 491,
+    "certification": "None",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-14",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 907
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.176162,
+       6.55621
+      ],
+      [
+       -2.176442,
+       6.5567
+      ],
+      [
+       -2.177036,
+       6.556771
+      ],
+      [
+       -2.177574,
+       6.556361
+      ],
+      [
+       -2.177413,
+       6.555682
+      ],
+      [
+       -2.176829,
+       6.555425
+      ],
+      [
+       -2.176104,
+       6.555493
+      ],
+      [
+       -2.176162,
+       6.55621
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-006",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Atwima Mponua",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amazonia",
+    "planting_year": 2007,
+    "tree_age_years": 19,
+    "tree_density_per_ha": 850,
+    "shade_cover_pct": 7,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 7.4,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 408,
+    "certification": "Fairtrade",
+    "land_tenure": "Owner",
+    "survey_date": "2026-11-16",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 425
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.172006,
+       6.555757
+      ],
+      [
+       -2.172266,
+       6.55613
+      ],
+      [
+       -2.172697,
+       6.556178
+      ],
+      [
+       -2.17303,
+       6.555942
+      ],
+      [
+       -2.17321,
+       6.55553
+      ],
+      [
+       -2.172876,
+       6.555237
+      ],
+      [
+       -2.172509,
+       6.555179
+      ],
+      [
+       -2.172148,
+       6.55534
+      ],
+      [
+       -2.172006,
+       6.555757
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-007",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Adansi South",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2007,
+    "tree_age_years": 19,
+    "tree_density_per_ha": 1107,
+    "shade_cover_pct": 40,
+    "shade_trees_per_ha": 16,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 16.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 527,
+    "certification": "Organic",
+    "land_tenure": "Family land",
+    "survey_date": "2026-09-03",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1153
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.396727,
+       6.002999
+      ],
+      [
+       -1.396892,
+       6.003433
+      ],
+      [
+       -1.397335,
+       6.00328
+      ],
+      [
+       -1.397703,
+       6.003212
+      ],
+      [
+       -1.397878,
+       6.002877
+      ],
+      [
+       -1.398155,
+       6.002447
+      ],
+      [
+       -1.397907,
+       6.001986
+      ],
+      [
+       -1.39741,
+       6.001874
+      ],
+      [
+       -1.396957,
+       6.001931
+      ],
+      [
+       -1.39648,
+       6.002132
+      ],
+      [
+       -1.396604,
+       6.002654
+      ],
+      [
+       -1.396727,
+       6.002999
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-008",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Adansi South",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Amelonado",
+    "planting_year": 2002,
+    "tree_age_years": 24,
+    "tree_density_per_ha": 1060,
+    "shade_cover_pct": 42,
+    "shade_trees_per_ha": 21,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 13.5,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 502,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-09-04",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 870
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.392715,
+       6.002824
+      ],
+      [
+       -1.39303,
+       6.003286
+      ],
+      [
+       -1.393593,
+       6.003277
+      ],
+      [
+       -1.393955,
+       6.0029
+      ],
+      [
+       -1.394157,
+       6.002346
+      ],
+      [
+       -1.393641,
+       6.002069
+      ],
+      [
+       -1.393115,
+       6.001836
+      ],
+      [
+       -1.392804,
+       6.002322
+      ],
+      [
+       -1.392715,
+       6.002824
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-009",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Adansi South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2018,
+    "tree_age_years": 8,
+    "tree_density_per_ha": 869,
+    "shade_cover_pct": 27,
+    "shade_trees_per_ha": 14,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 17.3,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 356,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-06",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 437
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.387713,
+       6.00222
+      ],
+      [
+       -1.388084,
+       6.002428
+      ],
+      [
+       -1.388506,
+       6.002556
+      ],
+      [
+       -1.388825,
+       6.002236
+      ],
+      [
+       -1.388778,
+       6.001834
+      ],
+      [
+       -1.388605,
+       6.00155
+      ],
+      [
+       -1.388303,
+       6.001354
+      ],
+      [
+       -1.387907,
+       6.001428
+      ],
+      [
+       -1.387677,
+       6.001783
+      ],
+      [
+       -1.387713,
+       6.00222
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-010",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Adansi South",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 1992,
+    "tree_age_years": 34,
+    "tree_density_per_ha": 1065,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 4,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 4.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 362,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-12",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 500
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.3965,
+       6.007536
+      ],
+      [
+       -1.396805,
+       6.007776
+      ],
+      [
+       -1.397191,
+       6.007762
+      ],
+      [
+       -1.397528,
+       6.007561
+      ],
+      [
+       -1.397672,
+       6.007181
+      ],
+      [
+       -1.397485,
+       6.006833
+      ],
+      [
+       -1.397197,
+       6.006604
+      ],
+      [
+       -1.396803,
+       6.006531
+      ],
+      [
+       -1.396595,
+       6.006871
+      ],
+      [
+       -1.396369,
+       6.00717
+      ],
+      [
+       -1.3965,
+       6.007536
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-011",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Adansi South",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Amazonia",
+    "planting_year": 2003,
+    "tree_age_years": 23,
+    "tree_density_per_ha": 900,
+    "shade_cover_pct": 33,
+    "shade_trees_per_ha": 13,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 15.6,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 233,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-01",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 729
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.39156,
+       6.007977
+      ],
+      [
+       -1.392295,
+       6.008067
+      ],
+      [
+       -1.392854,
+       6.00811
+      ],
+      [
+       -1.393247,
+       6.007687
+      ],
+      [
+       -1.393493,
+       6.007073
+      ],
+      [
+       -1.393057,
+       6.006547
+      ],
+      [
+       -1.39241,
+       6.006218
+      ],
+      [
+       -1.391835,
+       6.006657
+      ],
+      [
+       -1.391667,
+       6.007252
+      ],
+      [
+       -1.39156,
+       6.007977
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AS-012",
+    "country": "Ghana",
+    "region": "Ashanti",
+    "district": "Adansi South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amelonado",
+    "planting_year": 2001,
+    "tree_age_years": 25,
+    "tree_density_per_ha": 1298,
+    "shade_cover_pct": 13,
+    "shade_trees_per_ha": 6,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 12.4,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 582,
+    "certification": "Organic",
+    "land_tenure": "Family land",
+    "survey_date": "2026-10-02",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1261
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.388207,
+       6.006716
+      ],
+      [
+       -1.388566,
+       6.007209
+      ],
+      [
+       -1.389225,
+       6.00729
+      ],
+      [
+       -1.389517,
+       6.006725
+      ],
+      [
+       -1.389737,
+       6.006136
+      ],
+      [
+       -1.389281,
+       6.005621
+      ],
+      [
+       -1.388651,
+       6.005775
+      ],
+      [
+       -1.388301,
+       6.006177
+      ],
+      [
+       -1.388207,
+       6.006716
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-001",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asunafo North Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 1999,
+    "tree_age_years": 27,
+    "tree_density_per_ha": 1145,
+    "shade_cover_pct": 23,
+    "shade_trees_per_ha": 11,
+    "fertiliser_kg_per_ha": 100,
+    "black_pod_pct": 8.8,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 309,
+    "certification": "Fairtrade",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-14",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 177
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.685265,
+       6.811414
+      ],
+      [
+       -2.685554,
+       6.811597
+      ],
+      [
+       -2.685929,
+       6.811662
+      ],
+      [
+       -2.686103,
+       6.811299
+      ],
+      [
+       -2.685951,
+       6.810954
+      ],
+      [
+       -2.685603,
+       6.810858
+      ],
+      [
+       -2.68534,
+       6.811074
+      ],
+      [
+       -2.685265,
+       6.811414
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-002",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asunafo North Municipal",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Amelonado",
+    "planting_year": 2002,
+    "tree_age_years": 24,
+    "tree_density_per_ha": 1160,
+    "shade_cover_pct": 2,
+    "shade_trees_per_ha": 2,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 6.4,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 527,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-20",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1031
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.679987,
+       6.81233
+      ],
+      [
+       -2.680536,
+       6.812532
+      ],
+      [
+       -2.681083,
+       6.812507
+      ],
+      [
+       -2.68127,
+       6.812004
+      ],
+      [
+       -2.681354,
+       6.81143
+      ],
+      [
+       -2.680829,
+       6.811107
+      ],
+      [
+       -2.680282,
+       6.811292
+      ],
+      [
+       -2.679822,
+       6.811706
+      ],
+      [
+       -2.679987,
+       6.81233
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-003",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asunafo North Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2016,
+    "tree_age_years": 10,
+    "tree_density_per_ha": 1213,
+    "shade_cover_pct": 21,
+    "shade_trees_per_ha": 9,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 11.0,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 740,
+    "certification": "None",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-25",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 492
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.676388,
+       6.811341
+      ],
+      [
+       -2.676555,
+       6.811581
+      ],
+      [
+       -2.676839,
+       6.811633
+      ],
+      [
+       -2.677054,
+       6.811471
+      ],
+      [
+       -2.677206,
+       6.811249
+      ],
+      [
+       -2.677201,
+       6.810924
+      ],
+      [
+       -2.676895,
+       6.81081
+      ],
+      [
+       -2.676584,
+       6.810796
+      ],
+      [
+       -2.676377,
+       6.811039
+      ],
+      [
+       -2.676388,
+       6.811341
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-004",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asunafo North Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2021,
+    "tree_age_years": 5,
+    "tree_density_per_ha": 886,
+    "shade_cover_pct": 13,
+    "shade_trees_per_ha": 4,
+    "fertiliser_kg_per_ha": 100,
+    "black_pod_pct": 10.3,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 363,
+    "certification": "Organic",
+    "land_tenure": "Family land",
+    "survey_date": "2026-09-05",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 775
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.685124,
+       6.815655
+      ],
+      [
+       -2.685322,
+       6.816059
+      ],
+      [
+       -2.685688,
+       6.816308
+      ],
+      [
+       -2.686231,
+       6.816394
+      ],
+      [
+       -2.686683,
+       6.815973
+      ],
+      [
+       -2.686691,
+       6.815329
+      ],
+      [
+       -2.686198,
+       6.814966
+      ],
+      [
+       -2.685691,
+       6.815027
+      ],
+      [
+       -2.685173,
+       6.815128
+      ],
+      [
+       -2.685124,
+       6.815655
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-005",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asunafo North Municipal",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2019,
+    "tree_age_years": 7,
+    "tree_density_per_ha": 1249,
+    "shade_cover_pct": 44,
+    "shade_trees_per_ha": 17,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 13.7,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 679,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-07",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 446
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.680774,
+       6.816457
+      ],
+      [
+       -2.680908,
+       6.816736
+      ],
+      [
+       -2.681226,
+       6.816836
+      ],
+      [
+       -2.681442,
+       6.816601
+      ],
+      [
+       -2.681518,
+       6.816363
+      ],
+      [
+       -2.681493,
+       6.816104
+      ],
+      [
+       -2.681263,
+       6.81596
+      ],
+      [
+       -2.680937,
+       6.81587
+      ],
+      [
+       -2.680762,
+       6.816162
+      ],
+      [
+       -2.680774,
+       6.816457
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-006",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asunafo North Municipal",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 1997,
+    "tree_age_years": 29,
+    "tree_density_per_ha": 1271,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 6,
+    "fertiliser_kg_per_ha": 100,
+    "black_pod_pct": 9.6,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 391,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-18",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 390
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.67624,
+       6.816393
+      ],
+      [
+       -2.676552,
+       6.816777
+      ],
+      [
+       -2.67699,
+       6.816673
+      ],
+      [
+       -2.677287,
+       6.816472
+      ],
+      [
+       -2.677433,
+       6.816085
+      ],
+      [
+       -2.677115,
+       6.815823
+      ],
+      [
+       -2.676737,
+       6.815691
+      ],
+      [
+       -2.676471,
+       6.81599
+      ],
+      [
+       -2.67624,
+       6.816393
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-007",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asutifi South",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 991,
+    "shade_cover_pct": 4,
+    "shade_trees_per_ha": 1,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 10.3,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 697,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-10-05",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 880
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.465069,
+       6.847222
+      ],
+      [
+       -2.465271,
+       6.84765
+      ],
+      [
+       -2.46573,
+       6.847703
+      ],
+      [
+       -2.466142,
+       6.847528
+      ],
+      [
+       -2.466238,
+       6.847084
+      ],
+      [
+       -2.465975,
+       6.846758
+      ],
+      [
+       -2.465588,
+       6.846501
+      ],
+      [
+       -2.465112,
+       6.846716
+      ],
+      [
+       -2.465069,
+       6.847222
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-008",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asutifi South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2003,
+    "tree_age_years": 23,
+    "tree_density_per_ha": 1013,
+    "shade_cover_pct": 16,
+    "shade_trees_per_ha": 9,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 12.0,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 572,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-27",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 384
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.460881,
+       6.846775
+      ],
+      [
+       -2.461014,
+       6.847088
+      ],
+      [
+       -2.46136,
+       6.847091
+      ],
+      [
+       -2.461631,
+       6.846907
+      ],
+      [
+       -2.461643,
+       6.846587
+      ],
+      [
+       -2.461448,
+       6.84637
+      ],
+      [
+       -2.461134,
+       6.846169
+      ],
+      [
+       -2.460813,
+       6.846411
+      ],
+      [
+       -2.460881,
+       6.846775
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-009",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asutifi South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amazonia",
+    "planting_year": 2015,
+    "tree_age_years": 11,
+    "tree_density_per_ha": 1253,
+    "shade_cover_pct": 26,
+    "shade_trees_per_ha": 8,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 17.5,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 452,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-02",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 568
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.455987,
+       6.846812
+      ],
+      [
+       -2.456365,
+       6.847216
+      ],
+      [
+       -2.456952,
+       6.847213
+      ],
+      [
+       -2.457165,
+       6.846686
+      ],
+      [
+       -2.456994,
+       6.846218
+      ],
+      [
+       -2.456527,
+       6.845996
+      ],
+      [
+       -2.456133,
+       6.846316
+      ],
+      [
+       -2.455987,
+       6.846812
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-010",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asutifi South",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 2004,
+    "tree_age_years": 22,
+    "tree_density_per_ha": 1158,
+    "shade_cover_pct": 2,
+    "shade_trees_per_ha": 2,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 8.5,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 430,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-10",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 505
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.464688,
+       6.850919
+      ],
+      [
+       -2.464913,
+       6.85124
+      ],
+      [
+       -2.465277,
+       6.851303
+      ],
+      [
+       -2.46557,
+       6.851165
+      ],
+      [
+       -2.465758,
+       6.850934
+      ],
+      [
+       -2.465856,
+       6.850617
+      ],
+      [
+       -2.465707,
+       6.850276
+      ],
+      [
+       -2.465342,
+       6.850234
+      ],
+      [
+       -2.465037,
+       6.85033
+      ],
+      [
+       -2.464651,
+       6.850499
+      ],
+      [
+       -2.464688,
+       6.850919
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-011",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asutifi South",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 2013,
+    "tree_age_years": 13,
+    "tree_density_per_ha": 962,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 5,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 15.5,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 356,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-20",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1185
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.460158,
+       6.851298
+      ],
+      [
+       -2.460474,
+       6.851925
+      ],
+      [
+       -2.461134,
+       6.852079
+      ],
+      [
+       -2.461825,
+       6.851886
+      ],
+      [
+       -2.462091,
+       6.851162
+      ],
+      [
+       -2.461793,
+       6.850407
+      ],
+      [
+       -2.460992,
+       6.850056
+      ],
+      [
+       -2.460419,
+       6.850665
+      ],
+      [
+       -2.460158,
+       6.851298
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-AH-012",
+    "country": "Ghana",
+    "region": "Ahafo",
+    "district": "Asutifi South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2016,
+    "tree_age_years": 10,
+    "tree_density_per_ha": 1293,
+    "shade_cover_pct": 20,
+    "shade_trees_per_ha": 9,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 15.6,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 466,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-11-11",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 341
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.456194,
+       6.851992
+      ],
+      [
+       -2.456457,
+       6.852206
+      ],
+      [
+       -2.45679,
+       6.852157
+      ],
+      [
+       -2.457013,
+       6.851923
+      ],
+      [
+       -2.456976,
+       6.851624
+      ],
+      [
+       -2.456897,
+       6.851301
+      ],
+      [
+       -2.456563,
+       6.85129
+      ],
+      [
+       -2.456261,
+       6.851378
+      ],
+      [
+       -2.456245,
+       6.851685
+      ],
+      [
+       -2.456194,
+       6.851992
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-001",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Twifo Atti-morkwa",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2008,
+    "tree_age_years": 18,
+    "tree_density_per_ha": 1136,
+    "shade_cover_pct": 38,
+    "shade_trees_per_ha": 15,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 9.5,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 276,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-02",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 596
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.622301,
+       5.677345
+      ],
+      [
+       -1.62301,
+       5.677615
+      ],
+      [
+       -1.623579,
+       5.677282
+      ],
+      [
+       -1.623824,
+       5.676689
+      ],
+      [
+       -1.623436,
+       5.676146
+      ],
+      [
+       -1.622765,
+       5.676085
+      ],
+      [
+       -1.622238,
+       5.67657
+      ],
+      [
+       -1.622301,
+       5.677345
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-002",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Twifo Atti-morkwa",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2005,
+    "tree_age_years": 21,
+    "tree_density_per_ha": 1205,
+    "shade_cover_pct": 11,
+    "shade_trees_per_ha": 5,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 13.1,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 185,
+    "certification": "Fairtrade",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-13",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 118
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.618331,
+       5.677817
+      ],
+      [
+       -1.618458,
+       5.678068
+      ],
+      [
+       -1.61877,
+       5.678147
+      ],
+      [
+       -1.619016,
+       5.677931
+      ],
+      [
+       -1.618997,
+       5.677637
+      ],
+      [
+       -1.618986,
+       5.67732
+      ],
+      [
+       -1.61867,
+       5.677295
+      ],
+      [
+       -1.61835,
+       5.677263
+      ],
+      [
+       -1.618282,
+       5.677578
+      ],
+      [
+       -1.618331,
+       5.677817
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-003",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Twifo Atti-morkwa",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2004,
+    "tree_age_years": 22,
+    "tree_density_per_ha": 872,
+    "shade_cover_pct": 23,
+    "shade_trees_per_ha": 8,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 15.4,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 439,
+    "certification": "None",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-15",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 760
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.613553,
+       5.677667
+      ],
+      [
+       -1.613747,
+       5.677995
+      ],
+      [
+       -1.614076,
+       5.678175
+      ],
+      [
+       -1.614527,
+       5.678274
+      ],
+      [
+       -1.615011,
+       5.678006
+      ],
+      [
+       -1.614787,
+       5.67748
+      ],
+      [
+       -1.614682,
+       5.677074
+      ],
+      [
+       -1.614311,
+       5.676757
+      ],
+      [
+       -1.613907,
+       5.677035
+      ],
+      [
+       -1.613641,
+       5.677295
+      ],
+      [
+       -1.613553,
+       5.677667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-004",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Twifo Atti-morkwa",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2003,
+    "tree_age_years": 23,
+    "tree_density_per_ha": 1290,
+    "shade_cover_pct": 45,
+    "shade_trees_per_ha": 21,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 22.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 656,
+    "certification": "Fairtrade",
+    "land_tenure": "Owner",
+    "survey_date": "2026-10-16",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 793
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.623646,
+       5.68211
+      ],
+      [
+       -1.623928,
+       5.682238
+      ],
+      [
+       -1.624184,
+       5.682381
+      ],
+      [
+       -1.624496,
+       5.682311
+      ],
+      [
+       -1.624752,
+       5.68207
+      ],
+      [
+       -1.624744,
+       5.681715
+      ],
+      [
+       -1.624589,
+       5.681407
+      ],
+      [
+       -1.62426,
+       5.681348
+      ],
+      [
+       -1.623917,
+       5.681202
+      ],
+      [
+       -1.623777,
+       5.681557
+      ],
+      [
+       -1.623465,
+       5.681786
+      ],
+      [
+       -1.623646,
+       5.68211
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-005",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Twifo Atti-morkwa",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amazonia",
+    "planting_year": 1994,
+    "tree_age_years": 32,
+    "tree_density_per_ha": 1307,
+    "shade_cover_pct": 24,
+    "shade_trees_per_ha": 12,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 20.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 290,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-10-09",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 970
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.617619,
+       5.68201
+      ],
+      [
+       -1.618048,
+       5.682501
+      ],
+      [
+       -1.618632,
+       5.682733
+      ],
+      [
+       -1.619392,
+       5.682666
+      ],
+      [
+       -1.619436,
+       5.681904
+      ],
+      [
+       -1.619347,
+       5.68131
+      ],
+      [
+       -1.618868,
+       5.680908
+      ],
+      [
+       -1.618231,
+       5.680928
+      ],
+      [
+       -1.617589,
+       5.681274
+      ],
+      [
+       -1.617619,
+       5.68201
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-006",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Twifo Atti-morkwa",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2008,
+    "tree_age_years": 18,
+    "tree_density_per_ha": 1251,
+    "shade_cover_pct": 30,
+    "shade_trees_per_ha": 14,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 12.3,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 568,
+    "certification": "Fairtrade",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-09-13",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1855
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.614072,
+       5.682656
+      ],
+      [
+       -1.614583,
+       5.682928
+      ],
+      [
+       -1.615077,
+       5.682926
+      ],
+      [
+       -1.615698,
+       5.682891
+      ],
+      [
+       -1.615949,
+       5.682302
+      ],
+      [
+       -1.615972,
+       5.681599
+      ],
+      [
+       -1.61525,
+       5.681492
+      ],
+      [
+       -1.614724,
+       5.68112
+      ],
+      [
+       -1.614146,
+       5.681449
+      ],
+      [
+       -1.614127,
+       5.682081
+      ],
+      [
+       -1.614072,
+       5.682656
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-007",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Assin North",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 2001,
+    "tree_age_years": 25,
+    "tree_density_per_ha": 866,
+    "shade_cover_pct": 7,
+    "shade_trees_per_ha": 2,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 14.4,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 587,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-23",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 350
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.378407,
+       5.823931
+      ],
+      [
+       -1.378603,
+       5.824095
+      ],
+      [
+       -1.378839,
+       5.824024
+      ],
+      [
+       -1.379028,
+       5.823963
+      ],
+      [
+       -1.37914,
+       5.823792
+      ],
+      [
+       -1.379295,
+       5.823545
+      ],
+      [
+       -1.379024,
+       5.823426
+      ],
+      [
+       -1.378847,
+       5.823333
+      ],
+      [
+       -1.378637,
+       5.823337
+      ],
+      [
+       -1.378405,
+       5.823433
+      ],
+      [
+       -1.378386,
+       5.823684
+      ],
+      [
+       -1.378407,
+       5.823931
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-008",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Assin North",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amazonia",
+    "planting_year": 2019,
+    "tree_age_years": 7,
+    "tree_density_per_ha": 867,
+    "shade_cover_pct": 18,
+    "shade_trees_per_ha": 5,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 9.3,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 353,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-09-02",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 198
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.372896,
+       5.823005
+      ],
+      [
+       -1.373073,
+       5.823281
+      ],
+      [
+       -1.373365,
+       5.823321
+      ],
+      [
+       -1.373601,
+       5.823198
+      ],
+      [
+       -1.373709,
+       5.822945
+      ],
+      [
+       -1.373588,
+       5.822684
+      ],
+      [
+       -1.373308,
+       5.822554
+      ],
+      [
+       -1.372967,
+       5.822651
+      ],
+      [
+       -1.372896,
+       5.823005
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-009",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Assin North",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2005,
+    "tree_age_years": 21,
+    "tree_density_per_ha": 858,
+    "shade_cover_pct": 43,
+    "shade_trees_per_ha": 13,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 23.0,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 417,
+    "certification": "Fairtrade",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-07",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 321
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.368477,
+       5.823728
+      ],
+      [
+       -1.36867,
+       5.823963
+      ],
+      [
+       -1.368922,
+       5.824011
+      ],
+      [
+       -1.369193,
+       5.824103
+      ],
+      [
+       -1.369439,
+       5.823916
+      ],
+      [
+       -1.369419,
+       5.823613
+      ],
+      [
+       -1.369378,
+       5.823303
+      ],
+      [
+       -1.369058,
+       5.82331
+      ],
+      [
+       -1.368781,
+       5.82322
+      ],
+      [
+       -1.368542,
+       5.823418
+      ],
+      [
+       -1.368477,
+       5.823728
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-010",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Assin North",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2012,
+    "tree_age_years": 14,
+    "tree_density_per_ha": 959,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 100,
+    "black_pod_pct": 9.3,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 619,
+    "certification": "Organic",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-21",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 590
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.378195,
+       5.827151
+      ],
+      [
+       -1.378481,
+       5.827502
+      ],
+      [
+       -1.378925,
+       5.827592
+      ],
+      [
+       -1.379203,
+       5.827235
+      ],
+      [
+       -1.379195,
+       5.82678
+      ],
+      [
+       -1.378796,
+       5.826439
+      ],
+      [
+       -1.378395,
+       5.826752
+      ],
+      [
+       -1.378195,
+       5.827151
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-011",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Assin North",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2023,
+    "tree_age_years": 3,
+    "tree_density_per_ha": 1281,
+    "shade_cover_pct": 6,
+    "shade_trees_per_ha": 4,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 9.9,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 349,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-10-22",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 370
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.373953,
+       5.827613
+      ],
+      [
+       -1.374355,
+       5.827754
+      ],
+      [
+       -1.374724,
+       5.82752
+      ],
+      [
+       -1.374912,
+       5.827024
+      ],
+      [
+       -1.374467,
+       5.826698
+      ],
+      [
+       -1.373938,
+       5.826737
+      ],
+      [
+       -1.373737,
+       5.827214
+      ],
+      [
+       -1.373953,
+       5.827613
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-CE-012",
+    "country": "Ghana",
+    "region": "Central",
+    "district": "Assin North",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2012,
+    "tree_age_years": 14,
+    "tree_density_per_ha": 1144,
+    "shade_cover_pct": 3,
+    "shade_trees_per_ha": 2,
+    "fertiliser_kg_per_ha": 100,
+    "black_pod_pct": 21.7,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 539,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-09-19",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 2034
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.368544,
+       5.827351
+      ],
+      [
+       -1.368959,
+       5.827898
+      ],
+      [
+       -1.369564,
+       5.827969
+      ],
+      [
+       -1.3702,
+       5.828143
+      ],
+      [
+       -1.370697,
+       5.827659
+      ],
+      [
+       -1.370815,
+       5.826964
+      ],
+      [
+       -1.370304,
+       5.826521
+      ],
+      [
+       -1.369839,
+       5.826089
+      ],
+      [
+       -1.369241,
+       5.826316
+      ],
+      [
+       -1.368849,
+       5.826745
+      ],
+      [
+       -1.368544,
+       5.827351
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-001",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Suhum Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Amelonado",
+    "planting_year": 2006,
+    "tree_age_years": 20,
+    "tree_density_per_ha": 1010,
+    "shade_cover_pct": 19,
+    "shade_trees_per_ha": 9,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 6.8,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 552,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-27",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1247
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.421229,
+       6.041211
+      ],
+      [
+       -0.421467,
+       6.041839
+      ],
+      [
+       -0.422161,
+       6.041962
+      ],
+      [
+       -0.42267,
+       6.041537
+      ],
+      [
+       -0.422727,
+       6.040939
+      ],
+      [
+       -0.422514,
+       6.040328
+      ],
+      [
+       -0.421862,
+       6.040316
+      ],
+      [
+       -0.421503,
+       6.040727
+      ],
+      [
+       -0.421229,
+       6.041211
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-002",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Suhum Municipal",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2012,
+    "tree_age_years": 14,
+    "tree_density_per_ha": 1165,
+    "shade_cover_pct": 31,
+    "shade_trees_per_ha": 6,
+    "fertiliser_kg_per_ha": 300,
+    "black_pod_pct": 13.7,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 727,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-01",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 497
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.41706,
+       6.041947
+      ],
+      [
+       -0.417138,
+       6.042248
+      ],
+      [
+       -0.417449,
+       6.042261
+      ],
+      [
+       -0.417701,
+       6.042217
+      ],
+      [
+       -0.417855,
+       6.042015
+      ],
+      [
+       -0.417831,
+       6.04178
+      ],
+      [
+       -0.417791,
+       6.041517
+      ],
+      [
+       -0.417528,
+       6.041483
+      ],
+      [
+       -0.417253,
+       6.041446
+      ],
+      [
+       -0.417016,
+       6.041645
+      ],
+      [
+       -0.41706,
+       6.041947
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-003",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Suhum Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 1998,
+    "tree_age_years": 28,
+    "tree_density_per_ha": 991,
+    "shade_cover_pct": 15,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 15.7,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 546,
+    "certification": "Fairtrade",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-28",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1973
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.411864,
+       6.041599
+      ],
+      [
+       -0.412017,
+       6.042233
+      ],
+      [
+       -0.412679,
+       6.042396
+      ],
+      [
+       -0.413114,
+       6.0419
+      ],
+      [
+       -0.4133,
+       6.041443
+      ],
+      [
+       -0.413448,
+       6.04089
+      ],
+      [
+       -0.413146,
+       6.04027
+      ],
+      [
+       -0.412451,
+       6.04026
+      ],
+      [
+       -0.411816,
+       6.040462
+      ],
+      [
+       -0.411405,
+       6.041043
+      ],
+      [
+       -0.411864,
+       6.041599
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-004",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Suhum Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 1996,
+    "tree_age_years": 30,
+    "tree_density_per_ha": 1321,
+    "shade_cover_pct": 24,
+    "shade_trees_per_ha": 10,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 8.0,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 543,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-07",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1658
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.421122,
+       6.045833
+      ],
+      [
+       -0.421346,
+       6.046297
+      ],
+      [
+       -0.421799,
+       6.046627
+      ],
+      [
+       -0.422383,
+       6.046545
+      ],
+      [
+       -0.422785,
+       6.046112
+      ],
+      [
+       -0.422938,
+       6.04552
+      ],
+      [
+       -0.422484,
+       6.045128
+      ],
+      [
+       -0.422048,
+       6.04491
+      ],
+      [
+       -0.421507,
+       6.044881
+      ],
+      [
+       -0.420876,
+       6.045172
+      ],
+      [
+       -0.421122,
+       6.045833
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-005",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Suhum Municipal",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Hybrid",
+    "planting_year": 2003,
+    "tree_age_years": 23,
+    "tree_density_per_ha": 1047,
+    "shade_cover_pct": 9,
+    "shade_trees_per_ha": 4,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 9.2,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 574,
+    "certification": "Organic",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-17",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1984
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.416678,
+       6.045689
+      ],
+      [
+       -0.417315,
+       6.045986
+      ],
+      [
+       -0.4178,
+       6.046464
+      ],
+      [
+       -0.418362,
+       6.046091
+      ],
+      [
+       -0.418546,
+       6.045558
+      ],
+      [
+       -0.41873,
+       6.045008
+      ],
+      [
+       -0.418482,
+       6.044357
+      ],
+      [
+       -0.417788,
+       6.044515
+      ],
+      [
+       -0.417114,
+       6.044397
+      ],
+      [
+       -0.416961,
+       6.045054
+      ],
+      [
+       -0.416678,
+       6.045689
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-006",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Suhum Municipal",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Mixed",
+    "planting_year": 2011,
+    "tree_age_years": 15,
+    "tree_density_per_ha": 1240,
+    "shade_cover_pct": 11,
+    "shade_trees_per_ha": 4,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 15.7,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 508,
+    "certification": "Organic",
+    "land_tenure": "Owner",
+    "survey_date": "2026-10-21",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 1569
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.412472,
+       6.045472
+      ],
+      [
+       -0.412671,
+       6.046251
+      ],
+      [
+       -0.413444,
+       6.046028
+      ],
+      [
+       -0.41407,
+       6.045777
+      ],
+      [
+       -0.414312,
+       6.045035
+      ],
+      [
+       -0.413735,
+       6.044524
+      ],
+      [
+       -0.412991,
+       6.044117
+      ],
+      [
+       -0.412602,
+       6.044873
+      ],
+      [
+       -0.412472,
+       6.045472
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-007",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Birim South",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 1996,
+    "tree_age_years": 30,
+    "tree_density_per_ha": 1320,
+    "shade_cover_pct": 9,
+    "shade_trees_per_ha": 3,
+    "fertiliser_kg_per_ha": 200,
+    "black_pod_pct": 2.6,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 411,
+    "certification": "Organic",
+    "land_tenure": "Owner",
+    "survey_date": "2026-09-04",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 281
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.03404,
+       5.898614
+      ],
+      [
+       -1.034366,
+       5.898734
+      ],
+      [
+       -1.034638,
+       5.898906
+      ],
+      [
+       -1.034812,
+       5.898634
+      ],
+      [
+       -1.035032,
+       5.898402
+      ],
+      [
+       -1.034853,
+       5.898134
+      ],
+      [
+       -1.034593,
+       5.898031
+      ],
+      [
+       -1.034286,
+       5.898012
+      ],
+      [
+       -1.03411,
+       5.898276
+      ],
+      [
+       -1.03404,
+       5.898614
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-008",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Birim South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Mixed",
+    "planting_year": 1994,
+    "tree_age_years": 32,
+    "tree_density_per_ha": 1272,
+    "shade_cover_pct": 28,
+    "shade_trees_per_ha": 11,
+    "fertiliser_kg_per_ha": 0,
+    "black_pod_pct": 16.7,
+    "swollen_shoot_status": "Suspected",
+    "yield_kg_per_ha": 60,
+    "certification": "Fairtrade",
+    "land_tenure": "Owner",
+    "survey_date": "2026-10-19",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 111
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.029104,
+       5.899375
+      ],
+      [
+       -1.029534,
+       5.89955
+      ],
+      [
+       -1.029963,
+       5.899506
+      ],
+      [
+       -1.030341,
+       5.89922
+      ],
+      [
+       -1.030408,
+       5.898708
+      ],
+      [
+       -1.030133,
+       5.89821
+      ],
+      [
+       -1.029578,
+       5.898259
+      ],
+      [
+       -1.029058,
+       5.898383
+      ],
+      [
+       -1.029021,
+       5.898914
+      ],
+      [
+       -1.029104,
+       5.899375
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-009",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Birim South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 2001,
+    "tree_age_years": 25,
+    "tree_density_per_ha": 1225,
+    "shade_cover_pct": 19,
+    "shade_trees_per_ha": 8,
+    "fertiliser_kg_per_ha": 375,
+    "black_pod_pct": 10.1,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 772,
+    "certification": "None",
+    "land_tenure": "Abusa",
+    "survey_date": "2026-11-28",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 542
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.024702,
+       5.898145
+      ],
+      [
+       -1.024873,
+       5.898372
+      ],
+      [
+       -1.025111,
+       5.898557
+      ],
+      [
+       -1.025417,
+       5.898464
+      ],
+      [
+       -1.025613,
+       5.898199
+      ],
+      [
+       -1.025537,
+       5.897884
+      ],
+      [
+       -1.025332,
+       5.89762
+      ],
+      [
+       -1.025029,
+       5.897749
+      ],
+      [
+       -1.024761,
+       5.89785
+      ],
+      [
+       -1.024702,
+       5.898145
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-010",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Birim South",
+    "crop": "Cocoa",
+    "production_system": "Low shade",
+    "variety": "Hybrid",
+    "planting_year": 1999,
+    "tree_age_years": 27,
+    "tree_density_per_ha": 911,
+    "shade_cover_pct": 23,
+    "shade_trees_per_ha": 8,
+    "fertiliser_kg_per_ha": 150,
+    "black_pod_pct": 14.9,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 426,
+    "certification": "Rainforest Alliance",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-09-03",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 519
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.033915,
+       5.902882
+      ],
+      [
+       -1.033949,
+       5.903341
+      ],
+      [
+       -1.034407,
+       5.903382
+      ],
+      [
+       -1.034869,
+       5.903387
+      ],
+      [
+       -1.035085,
+       5.902963
+      ],
+      [
+       -1.034936,
+       5.902557
+      ],
+      [
+       -1.034631,
+       5.902347
+      ],
+      [
+       -1.034299,
+       5.902378
+      ],
+      [
+       -1.033978,
+       5.902522
+      ],
+      [
+       -1.033915,
+       5.902882
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-011",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Birim South",
+    "crop": "Cocoa",
+    "production_system": "Full sun",
+    "variety": "Mixed",
+    "planting_year": 2015,
+    "tree_age_years": 11,
+    "tree_density_per_ha": 979,
+    "shade_cover_pct": 8,
+    "shade_trees_per_ha": 9,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 9.0,
+    "swollen_shoot_status": "Confirmed",
+    "yield_kg_per_ha": 467,
+    "certification": "None",
+    "land_tenure": "Family land",
+    "survey_date": "2026-11-21",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 306
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.02946,
+       5.903486
+      ],
+      [
+       -1.029541,
+       5.903729
+      ],
+      [
+       -1.029791,
+       5.903862
+      ],
+      [
+       -1.03006,
+       5.903756
+      ],
+      [
+       -1.030264,
+       5.903524
+      ],
+      [
+       -1.030234,
+       5.903193
+      ],
+      [
+       -1.029959,
+       5.90302
+      ],
+      [
+       -1.029664,
+       5.903036
+      ],
+      [
+       -1.029412,
+       5.903199
+      ],
+      [
+       -1.02946,
+       5.903486
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_code": "GH-EA-012",
+    "country": "Ghana",
+    "region": "Eastern",
+    "district": "Birim South",
+    "crop": "Cocoa",
+    "production_system": "Agroforestry",
+    "variety": "Hybrid",
+    "planting_year": 2013,
+    "tree_age_years": 13,
+    "tree_density_per_ha": 1308,
+    "shade_cover_pct": 45,
+    "shade_trees_per_ha": 14,
+    "fertiliser_kg_per_ha": 250,
+    "black_pod_pct": 21.4,
+    "swollen_shoot_status": "None",
+    "yield_kg_per_ha": 776,
+    "certification": "Organic",
+    "land_tenure": "Abunu",
+    "survey_date": "2026-11-27",
+    "sample": true,
+    "notice": "INVENTED SAMPLE DATA for testing. Not real farms, farmers or survey records. Do not use for compliance or decisions.",
+    "harvest_kg": 580
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1.02503,
+       5.903483
+      ],
+      [
+       -1.025137,
+       5.9038
+      ],
+      [
+       -1.025464,
+       5.903833
+      ],
+      [
+       -1.025722,
+       5.903735
+      ],
+      [
+       -1.025891,
+       5.903514
+      ],
+      [
+       -1.025918,
+       5.903196
+      ],
+      [
+       -1.02565,
+       5.903016
+      ],
+      [
+       -1.025336,
+       5.902961
+      ],
+      [
+       -1.025039,
+       5.903141
+      ],
+      [
+       -1.02503,
+       5.903483
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
