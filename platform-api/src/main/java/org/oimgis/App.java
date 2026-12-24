@@ -22,6 +22,7 @@ import org.oimgis.Web.Access;
 import org.postgresql.ds.PGSimpleDataSource;
 
 public final class App {
+    private static final int MAX_LOTS = 500;
     private static final int MAX_PLOTS = 10_000; // Whisp's limit for one asynchronous job
     private static final Set<String> COUNTRIES = Set.of(Locale.getISOCountries());
     private static final Set<String> DECISIONS = Set.of("forest_loss", "no_forest_loss", "unclear");
@@ -118,6 +119,12 @@ public final class App {
                 .get("/api/projects/{id}/lots/dashboard", trace, c -> dashboard(c.id))
                 .post("/api/projects/{id}/lots", prepare, "lot_initiated", this::initiateLot)
                 .get("/api/lots/{id}", trace, c -> json(200, lots.view(c.id)))
+                .post("/api/projects/{id}/lots/import", prepare, "lots_imported", this::importLots)
+                .post("/api/projects/{id}/lots/check", prepare, "lots_checked", c -> {
+                    ObjectNode result = lots.checkAll(c.id, c.user.signature());
+                    c.detail = store.project(c.id).name() + ": " + (result.path("passed").asInt() + result.path("blocked").asInt());
+                    return json(200, result);
+                })
                 .post("/api/lots/{id}/revise", prepare, "lot_revised", this::reviseLot)
                 .post("/api/lots/{id}/check", prepare, "lot_checked", c -> advance(c, "checked", Json.object()))
                 .post("/api/lots/{id}/validate", validate, "lot_validated", c -> advance(c, "validated", Json.object()))
@@ -300,6 +307,25 @@ public final class App {
     private Web.Reply initiateLot(Web.Call c) {
         store.project(c.id);
         return lot(c, lots.initiate(c.id, c.user.signature(), optional(c.body, "note", 2000), header(c.body), quantities(c.body)), 201);
+    }
+
+    private Web.Reply importLots(Web.Call c) {
+        Store.Project project = store.project(c.id);
+        JsonNode sent = c.body.path("lots");
+        if (sent.isEmpty() || sent.size() > MAX_LOTS) {
+            throw new ApiException(400, "invalid_lots", "A file holds 1 to " + MAX_LOTS + " lots");
+        }
+        List<LotStore.Draft> drafts = new ArrayList<>();
+        for (JsonNode lot : sent) {
+            try {
+                drafts.add(new LotStore.Draft(required(lot, "fileRef", 60), header(lot), quantities(lot)));
+            } catch (ApiException e) {
+                throw new ApiException(e.status, e.code, lot.path("fileRef").asText() + ": " + e.getMessage());
+            }
+        }
+        int saved = lots.initiateAll(project.id(), c.user.signature(), optional(c.body, "note", 2000), drafts);
+        c.detail = project.name() + ": +" + saved;
+        return json(201, Json.object().put("saved", saved));
     }
 
     private Web.Reply reviseLot(Web.Call c) {

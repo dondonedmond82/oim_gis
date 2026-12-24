@@ -28,7 +28,7 @@
     check?.demo ? el('p', { className: 'warn', textContent: t('demoLot') }) : null,
     ['validated', 'exported'].includes(lot.status) ? null : el('p', { className: 'warn', textContent: t('notValidated') }),
     el('h2', { textContent: t('goods') }),
-    facts([['description', lot.description], ['hsCode', lot.hsCode], ['quantity', `${num(lot.quantityKg)} kg`], ['origin', country(lot.origin)], ['destination', country(lot.destination)], ['exporter', lot.exporter], ['buyer', lot.buyer],
+    facts([['fileRef', lot.fileRef], ['description', lot.description], ['hsCode', lot.hsCode], ['quantity', `${num(lot.quantityKg)} kg`], ['origin', country(lot.origin)], ['destination', country(lot.destination)], ['exporter', lot.exporter], ['buyer', lot.buyer],
       ['harvest', `${day(lot.harvestFrom)} – ${day(lot.harvestTo)}`], ['legalRef', lot.legalRef]]),
     exported ? el('h2', { textContent: t('st_exported') }) : null,
     exported ? facts([['exportDate', day(exported.data.exportDate)], ['exitPoint', exported.data.exitPoint], ['transportRef', exported.data.transportRef], ['statementRef', exported.data.statementRef]]) : null,

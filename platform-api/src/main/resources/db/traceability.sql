@@ -20,6 +20,10 @@ CREATE TABLE IF NOT EXISTS lot (
 );
 CREATE INDEX IF NOT EXISTS lot_project_idx ON lot (project_id);
 
+-- The lot's own reference in the file it was imported from. Unique, so that a file cannot be imported twice.
+ALTER TABLE lot ADD COLUMN IF NOT EXISTS file_ref text NOT NULL DEFAULT '';
+CREATE UNIQUE INDEX IF NOT EXISTS lot_file_ref_idx ON lot (project_id, file_ref) WHERE file_ref <> '';
+
 CREATE TABLE IF NOT EXISTS lot_plot (
     lot_id      uuid NOT NULL REFERENCES lot,
     plot_id     uuid NOT NULL REFERENCES plot,

@@ -80,11 +80,42 @@ function readLotFile(text, plotIds, country) {
   return { lot, errors };
 }
 
-/** A file to fill in, with the project's plots already listed. */
+const MAX_LOTS = 500;
+/**
+ * A file with a lot_ref column holds many lots: the lines with the same reference make one lot, and its details
+ * are needed on the first of them. Returns null when there is no such column (one lot, see readLotFile).
+ * errors are {ref, error}; ref is empty for problems of the whole file.
+ */
+function readLotsFile(text, plotIds, country) {
+  const clean = text.replace(/^\uFEFF/, '').replace(/^sep=.\r?\n/i, ''), first = clean.split(/\r?\n/, 1)[0];
+  const separator = [';', ',', '\t'].reduce((a, b) => first.split(b).length > first.split(a).length ? b : a);
+  const [head = [], ...lines] = csvRows(clean, separator).filter(r => r.some(Boolean)), column = head.findIndex(h => h.toLowerCase() === 'lot_ref');
+  if (column < 0) return null;
+  const groups = new Map(), errors = [], quote = v => `"${v.replace(/"/g, '""')}"`;
+  lines.forEach((row, i) => {
+    const ref = row[column] ?? '';
+    if (!ref) errors.push({ ref: '', error: ['lf_noref', i + 1] });
+    else if (ref.length > 60) errors.push({ ref: '', error: ['lf_longref', i + 1] });
+    else groups.set(ref, [...(groups.get(ref) ?? []), row]);
+  });
+  if (!lines.length) errors.push({ ref: '', error: ['no_lot_plots'] });
+  if (groups.size > MAX_LOTS) errors.push({ ref: '', error: ['lf_toomany', groups.size, MAX_LOTS] });
+  if (errors.length) return { lots: [], errors };
+  const lots = [];
+  for (const [ref, rows] of groups) {
+    const one = readLotFile([head, ...rows].map(r => r.map(quote).join(',')).join('\n'), plotIds, country);
+    if (one.errors[0]?.[0] === 'lf_columns') return { lots: [], errors: [{ ref: '', error: one.errors[0] }] }; // same for every lot
+    one.errors.forEach(error => errors.push({ ref, error }));
+    lots.push({ fileRef: ref, ...one.lot });
+  }
+  return { lots, errors };
+}
+
+/** A file to fill in, with the project's plots already listed. Change the reference to split them into several lots. */
 function lotTemplate(plots) {
   const quote = v => /[";\r\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const example = ['', '1801', 'GH', 'FR', '', '', '2026-10-01', '2026-11-30', ''];
-  return ['sep=;', LOT_COLUMNS.join(';'), ...plots.map((p, i) => [...(i ? example.map(() => '') : example), p.code, p.kg ?? ''].map(quote).join(';'))].join('\r\n') + '\r\n';
+  return ['sep=;', ['lot_ref', ...LOT_COLUMNS].join(';'), ...plots.map((p, i) => ['LOT-A', ...(i ? example.map(() => '') : example), p.code, p.kg ?? ''].map(quote).join(';'))].join('\r\n') + '\r\n';
 }
 
-if (typeof module !== 'undefined') module.exports = { readLotFile, readKg, readDate, lotTemplate };
+if (typeof module !== 'undefined') module.exports = { readLotFile, readLotsFile, readKg, readDate, lotTemplate };

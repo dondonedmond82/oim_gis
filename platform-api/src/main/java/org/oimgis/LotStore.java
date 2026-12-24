@@ -27,6 +27,9 @@ final class LotStore extends Db {
     record Header(String description, String hsCode, String origin, String destination, String exporter, String buyer,
                   LocalDate harvestFrom, LocalDate harvestTo, String legalRef) {}
 
+    /** One lot to create. fileRef is its reference in an imported file, or empty. */
+    record Draft(String fileRef, Header header, Map<UUID, BigDecimal> plots) {}
+
     record Lot(UUID id, UUID projectId, String code, String status, String legalRef) {}
 
     record Event(int seq, String step, String status, String actor, String note, String data, String at, String prev, String hash) {}
@@ -52,18 +55,34 @@ final class LotStore extends Db {
     // ---- steps
 
     UUID initiate(UUID projectId, String actor, String note, Header h, Map<UUID, BigDecimal> plots) {
-        return transaction(c -> {
-            long number = query(c, "SELECT nextval('lot_number')", rs -> rs.getLong(1)).get(0);
-            UUID id = query(c, """
-                    INSERT INTO lot (project_id, lot_code, status, description, hs_code, origin, destination, exporter,
-                                     buyer, harvest_from, harvest_to, legal_ref)
-                    VALUES (?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id""", rs -> rs.getObject(1, UUID.class),
-                    projectId, String.format("LOT-%d-%04d", Year.now().getValue(), number), h.description, h.hsCode, h.origin,
-                    h.destination, h.exporter, h.buyer, h.harvestFrom, h.harvestTo, h.legalRef).get(0);
-            savePlots(c, id, projectId, plots);
-            append(c, id, "initiated", "draft", actor, note, content(c, id));
-            return id;
-        });
+        return transaction(c -> insert(c, projectId, actor, note, new Draft("", h, plots)));
+    }
+
+    /** All the lots of a file, or none of them. */
+    int initiateAll(UUID projectId, String actor, String note, List<Draft> drafts) {
+        try {
+            return transaction(c -> {
+                for (Draft d : drafts) insert(c, projectId, actor, note, d);
+                return drafts.size();
+            });
+        } catch (DbException e) {
+            if ("23505".equals(e.state)) throw new ApiException(409, "refs_exist", "Some of these lots were imported before");
+            throw e;
+        }
+    }
+
+    private static UUID insert(Connection c, UUID projectId, String actor, String note, Draft d) throws SQLException {
+        Header h = d.header;
+        long number = query(c, "SELECT nextval('lot_number')", rs -> rs.getLong(1)).get(0);
+        UUID id = query(c, """
+                INSERT INTO lot (project_id, lot_code, status, description, hs_code, origin, destination, exporter,
+                                 buyer, harvest_from, harvest_to, legal_ref, file_ref)
+                VALUES (?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id""", rs -> rs.getObject(1, UUID.class),
+                projectId, String.format("LOT-%d-%04d", Year.now().getValue(), number), h.description, h.hsCode, h.origin,
+                h.destination, h.exporter, h.buyer, h.harvestFrom, h.harvestTo, h.legalRef, d.fileRef).get(0);
+        savePlots(c, id, projectId, d.plots);
+        append(c, id, "initiated", "draft", actor, note, content(c, id));
+        return id;
     }
 
     void revise(UUID id, String actor, String note, Header h, Map<UUID, BigDecimal> plots) {
@@ -81,8 +100,27 @@ final class LotStore extends Db {
 
     /** Checking, validation and export all look at the plots again: something may have changed since the last step. */
     void advance(UUID id, String step, String actor, String note, ObjectNode extra) {
-        Lot before = lot(id);
-        ArrayNode features = store.features(store.project(before.projectId));
+        advance(id, step, actor, note, extra, store.features(store.project(lot(id).projectId)));
+    }
+
+    /** Checks every prepared lot of a project. Each one is saved on its own, so one problem does not stop the others. */
+    ObjectNode checkAll(UUID projectId, String actor) {
+        ArrayNode features = store.features(store.project(projectId));
+        int passed = 0, blocked = 0;
+        ArrayNode failed = Json.array();
+        for (Lot l : query("SELECT * FROM lot WHERE project_id = ? AND status = 'draft' ORDER BY lot_code", LotStore::lot, projectId)) {
+            try {
+                advance(l.id, "checked", actor, "", Json.object(), features);
+                if (lot(l.id).status.equals("blocked")) blocked++;
+                else passed++;
+            } catch (ApiException e) {
+                failed.add(l.code);
+            }
+        }
+        return Json.object().put("passed", passed).put("blocked", blocked).set("failed", failed);
+    }
+
+    private void advance(UUID id, String step, String actor, String note, ObjectNode extra, ArrayNode features) {
         transaction(c -> {
             Lot lot = lock(c, id, step);
             if (step.equals("validated")) {
@@ -125,12 +163,12 @@ final class LotStore extends Db {
     ArrayNode list(UUID projectId) {
         ArrayNode out = Json.array();
         query("""
-                SELECT l.id, l.lot_code, l.status, l.destination, l.buyer, sum(lp.quantity_kg) AS kg, count(*) AS plots
+                SELECT l.id, l.lot_code, l.file_ref, l.status, l.destination, l.buyer, sum(lp.quantity_kg) AS kg, count(*) AS plots
                 FROM lot l JOIN lot_plot lp ON lp.lot_id = l.id WHERE l.project_id = ?
-                GROUP BY l.id ORDER BY l.created_at DESC""", rs -> {
+                GROUP BY l.id ORDER BY l.created_at DESC, l.lot_code DESC""", rs -> {
             out.addObject().put("id", rs.getString("id")).put("code", rs.getString("lot_code")).put("status", rs.getString("status"))
                     .put("destination", rs.getString("destination")).put("buyer", rs.getString("buyer"))
-                    .put("quantityKg", rs.getBigDecimal("kg")).put("plots", rs.getInt("plots"));
+                    .put("quantityKg", rs.getBigDecimal("kg")).put("plots", rs.getInt("plots")).put("fileRef", rs.getString("file_ref"));
             return null;
         }, projectId);
         return out;
@@ -148,10 +186,10 @@ final class LotStore extends Db {
                        (SELECT max(at) FROM lot_event WHERE lot_id = l.id AND status = 'exported') AS exported_at,
                        (SELECT data FROM lot_event WHERE lot_id = l.id AND step NOT IN ('initiated', 'revised')
                         ORDER BY seq DESC LIMIT 1) AS last_check
-                FROM lot l WHERE l.project_id = ? ORDER BY l.created_at""", rs -> {
+                FROM lot l WHERE l.project_id = ? ORDER BY l.created_at, l.lot_code""", rs -> {
             ObjectNode n = lots.addObject().put("id", rs.getString("id")).put("code", rs.getString("lot_code"))
                     .put("status", rs.getString("status")).put("destination", rs.getString("destination"))
-                    .put("exporter", rs.getString("exporter")).put("buyer", rs.getString("buyer"))
+                    .put("exporter", rs.getString("exporter")).put("buyer", rs.getString("buyer")).put("fileRef", rs.getString("file_ref"))
                     .put("kg", rs.getBigDecimal("kg")).put("plots", rs.getInt("plots"))
                     .put("initiatedAt", rs.getString("initiated_at")).put("exportedAt", rs.getString("exported_at"));
             // A lot sent back after validation is no longer validated.
@@ -233,9 +271,14 @@ final class LotStore extends Db {
         return Json.object().put("valid", valid).put("fingerprint", previous);
     }
 
+    /** Left out when empty: lots saved before references existed must still match their history. */
+    private static ObjectNode withRef(String fileRef) {
+        return fileRef.isEmpty() ? Json.object() : Json.object().put("fileRef", fileRef);
+    }
+
     /** Everything a person declared about the lot, with a fingerprint of each plot's outline. */
     private static ObjectNode content(Connection c, UUID id) throws SQLException {
-        ObjectNode out = query(c, "SELECT * FROM lot WHERE id = ?", rs -> Json.object()
+        ObjectNode out = query(c, "SELECT * FROM lot WHERE id = ?", rs -> withRef(rs.getString("file_ref"))
                 .put("code", rs.getString("lot_code")).put("description", rs.getString("description"))
                 .put("hsCode", rs.getString("hs_code")).put("origin", rs.getString("origin"))
                 .put("destination", rs.getString("destination")).put("exporter", rs.getString("exporter"))

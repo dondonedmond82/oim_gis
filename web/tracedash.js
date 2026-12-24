@@ -64,7 +64,7 @@ function dashHist(h) {
 function dashBox(boxes) {
   draw('tbox', boxes.length ? width => frame({
     tooltip: { confine: true, formatter: p => p.seriesType === 'scatter' ? tip(p.name, `${t('outlier')} : ${short(p.value[1], 0)} kg/ha`) : tip(p.name, ...['max', 'q3', 'median', 'q1', 'min'].map((k, i) => `${t(k)} : ${short(boxes[p.dataIndex].box[4 - i], 0)} kg/ha`)) },
-    grid: { left: 64, right: 18, top: 34, bottom: 92 }, xAxis: xAxis('', { type: 'category', data: boxes.map(b => b.code), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, rotate: (width - 82) / boxes.length < 100 ? 40 : 0 } }), yAxis: yAxis('kg/ha', valueAxis),
+    grid: { left: 64, right: 18, top: 34, bottom: 92 }, xAxis: xAxis('', { type: 'category', data: boxes.map(b => b.code), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, rotate: boxes.length > 10 ? 90 : (width - 82) / boxes.length < 100 ? 40 : 0 } }), yAxis: yAxis('kg/ha', valueAxis),
     series: [{ type: 'boxplot', boxWidth: [8, 40], itemStyle: { color: BLUE + '40', borderColor: BLUE, borderWidth: 2 }, data: boxes.map(b => b.box) }, { type: 'scatter', symbolSize: 9, itemStyle: { color: '#c2331f' }, data: boxes.flatMap((b, i) => b.outliers.map(v => [i, v])) }]
   }) : null, [t('lotWord'), t('plots'), ...['min', 'q1', 'median', 'q3', 'max'].map(k => t(k))], boxes.map(b => [b.code, b.n, ...b.box]), t('boxLotNote'));
   explain('tbox', INSIGHTS.tbox(boxes, { ...wording, n: v => number(v, 0) }));
@@ -85,16 +85,16 @@ function dashHeat(h) {
   const top = Math.max(1, ...h.values.flat());
   draw('theat', h.findings.length ? frame({
     grid: { left: 196, right: 18, top: 10, bottom: 128 }, tooltip: { confine: true, formatter: p => tip(h.lots[p.value[0]], t(h.findings[p.value[1]]), h.findings[p.value[1]] === 'no_legal_ref' ? (p.value[2] ? t('yes') : t('no')) : `${p.value[2]} ${t('plots').toLowerCase()}`) },
-    xAxis: axis('', { type: 'category', data: h.lots, splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, rotate: 40 } }),
+    xAxis: axis('', { type: 'category', data: h.lots, splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, rotate: h.lots.length > 10 ? 90 : 40 } }),
     yAxis: axis('', { type: 'category', inverse: true, data: h.findings.map(f => t(f)), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, width: 184, overflow: 'break', fontSize: 11 } }),
     visualMap: { min: 0, max: top, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 140, itemWidth: 12, calculable: false, text: [String(top), '0'], inRange: { color: ['#f3f5f4', '#cfe0f7', '#6fa8e8', '#184f95'] } },
     series: [{ type: 'heatmap', itemStyle: { borderColor: '#fff', borderWidth: 2 }, label: { show: true }, data: h.values.flatMap((row, x) => row.map((v, y) => ({ value: [x, y, v], label: { show: v > 0, color: v > top * .6 ? '#fff' : INK } }))) }]
   }) : null, [t('lotWord'), ...h.findings.map(f => t(f))], h.values.map((row, i) => [h.lots[i], ...row]), h.findings.length ? t('heatLotNote') : t('heatLotNone'));
-  if (h.findings.length) explain('theat', INSIGHTS.theat(dash.data.lots.slice(-h.lots.length), wording));
+  if (h.findings.length) explain('theat', INSIGHTS.theat(dash.data.lots, wording));
 }
 
 // ---- table
-const COLUMNS = [['code', 'lotWord'], ['status', 'status'], ['destination', 'destination'], ['exporter', 'exporter'], ['buyer', 'buyer'], ['plots', 'plots'], ['kg', 'kg'], ['initiatedAt', 'st_initiated'], ['validatedAt', 'st_validated'], ['exportedAt', 'st_exported']];
+const COLUMNS = [['code', 'lotWord'], ['fileRef', 'fileRef'], ['status', 'status'], ['destination', 'destination'], ['exporter', 'exporter'], ['buyer', 'buyer'], ['plots', 'plots'], ['kg', 'kg'], ['initiatedAt', 'st_initiated'], ['validatedAt', 'st_validated'], ['exportedAt', 'st_exported']];
 const shown = (l, k) => k === 'status' ? t(`s_${l.status}`) : k === 'destination' ? countryName(l.destination) : k.endsWith('At') ? shortDay(l[k]) : k === 'kg' || k === 'plots' ? number(l[k], 2) : l[k];
 function tableRows() {
   const find = $('lot-find').value.trim().toLowerCase(), only = $('lot-status').value, [key, way] = dash.sort;

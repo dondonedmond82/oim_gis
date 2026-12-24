@@ -19,8 +19,14 @@ const importable = yes => { for (const id of ['new-lot', 'lot-file', 'lot-templa
 
 function drawLots() {
   importable(state.plots.length > 0);
-  $('lots').replaceChildren(...trace.lots.map(l => el('li', {}, el('button', { onclick: () => traced(openLot)(l.id), ariaCurrent: String(trace.lot?.id === l.id) },
-    el('span', {}, el('b', { textContent: l.code }), el('br'), `${kg(l.quantityKg)} → ${countryName(l.destination)}`),
+  const drafts = trace.lots.filter(l => l.status === 'draft').length, find = $('lots-find').value.trim().toLowerCase();
+  $('check-all').hidden = drafts < 2 || !can('prepare_lots');
+  $('check-all').textContent = t('checkAll', drafts);
+  $('lots-find').hidden = trace.lots.length <= 10;
+  $('lots-find').placeholder = $('lots-find').ariaLabel = t('findLot');
+  const shownLots = trace.lots.filter(l => [l.code, l.fileRef, l.buyer, countryName(l.destination), t(`s_${l.status}`)].join(' ').toLowerCase().includes(find));
+  $('lots').replaceChildren(...shownLots.map(l => el('li', {}, el('button', { onclick: () => traced(openLot)(l.id), ariaCurrent: String(trace.lot?.id === l.id) },
+    el('span', {}, el('b', { textContent: l.code }), el('br'), `${l.fileRef ? `${l.fileRef} · ` : ''}${kg(l.quantityKg)} → ${countryName(l.destination)}`),
     el('span', { className: `status s-${l.status}`, textContent: t(`s_${l.status}`) })))));
   $('no-lots').hidden = trace.lots.length > 0 || !!trace.editing;
 }
@@ -77,6 +83,26 @@ function lotForm(lot) {
   return form;
 }
 
+/** What an imported file holds, before anything is saved. */
+function bulkForm(file) {
+  const total = list => list.reduce((a, b) => a + b, 0), weight = l => total(l.plots.map(p => p.quantityKg));
+  const save = el('button', { className: 'primary', textContent: t('importAll', file.lots.length) });
+  save.onclick = traced(async () => {
+    save.disabled = true;
+    try {
+      const { saved } = await api(`/projects/${state.project.id}/lots/import`, { lots: file.lots, note: t('fromFile', file.file, file.fileHash) });
+      trace.editing = null; trace.lot = null;
+      await loadLots();
+      toast(t('importedAll', saved));
+    } finally { save.disabled = false; }
+  });
+  return el('div', { className: 'lot-form' }, el('h2', { textContent: t('bulkTitle', file.lots.length) }), el('p', { className: 'note', textContent: t('bulkHelp', file.file) }),
+    el('p', { className: 'ok', textContent: t('bulkSum', file.lots.length, kg(total(file.lots.map(weight))), new Set(file.lots.flatMap(l => l.plots.map(p => p.plotId))).size, new Set(file.lots.map(l => l.destination)).size) }),
+    el('div', { className: 'row' }, save, el('button', { textContent: t('cancel'), onclick: () => { trace.editing = null; drawTrace(); } })),
+    el('div', { className: 'scroll tall' }, el('table', { className: 'bulk' }, el('thead', {}, el('tr', {}, ...['fileRef', 'description', 'destination', 'buyer', 'harvest', 'plots', 'quantity'].map(k => el('th', { textContent: t(k) })))),
+      el('tbody', {}, ...file.lots.map(l => el('tr', {}, ...[l.fileRef, l.description, countryName(l.destination), l.buyer, `${day(l.harvestFrom)} – ${day(l.harvestTo)}`, number(l.plots.length, 0), kg(weight(l))].map(v => el('td', { textContent: v }))))))));
+}
+
 // ---- one lot
 function stepper(lot) {
   const done = DONE[lot.status];
@@ -127,7 +153,7 @@ function nextAction(lot) {
 
 function drawLot() {
   const lot = trace.lot, check = lastCheck(lot);
-  const facts = [['description', lot.description], ['hsCode', lot.hsCode], ['origin', countryName(lot.origin)], ['destination', countryName(lot.destination)], ['exporter', lot.exporter], ['buyer', lot.buyer],
+  const facts = [['fileRef', lot.fileRef], ['description', lot.description], ['hsCode', lot.hsCode], ['origin', countryName(lot.origin)], ['destination', countryName(lot.destination)], ['exporter', lot.exporter], ['buyer', lot.buyer],
     ['harvest', `${day(lot.harvestFrom)} – ${day(lot.harvestTo)}`], ['legalRef', lot.legalRef], ['quantity', kg(lot.quantityKg)], ['plots', number(lot.plots.length, 0)]];
   $('lot').replaceChildren(...[
     el('h2', {}, lot.code, ' ', el('span', { className: `status s-${lot.status}`, textContent: t(`s_${lot.status}`) })),
@@ -150,7 +176,8 @@ function drawTrace() {
   $('dash').hidden = !board; $('lot').hidden = board;
   $('to-dash').setAttribute('aria-current', String(board));
   if (board) { traced(loadDash)(); return; }
-  if (trace.editing) $('lot').replaceChildren(lotForm(trace.editing === 'new' ? null : trace.editing));
+  if (trace.editing?.lots) $('lot').replaceChildren(bulkForm(trace.editing));
+  else if (trace.editing) $('lot').replaceChildren(lotForm(trace.editing === 'new' ? null : trace.editing));
   else drawLot();
 }
 
@@ -195,13 +222,18 @@ $('lot-file').onchange = traced(async () => {
   if (!file.name.toLowerCase().endsWith('.csv')) throw new Error(t('lf_type'));
   if (file.size > 5e6) throw new Error(t('file_too_large'));
   const bytes = await file.arrayBuffer();
-  const { lot, errors } = readLotFile(decode(bytes), new Map(state.plots.map(f => [f.properties.plotCode, f.id])), countryCode);
-  if (errors.length) throw new Error([t('lf_failed', file.name), ...errors.slice(0, 15).map(([k, ...a]) => `• ${t(k, ...a)}`)].join('\n'));
+  const content = decode(bytes), plotIds = new Map(state.plots.map(f => [f.properties.plotCode, f.id]));
+  const many = readLotsFile(content, plotIds, countryCode), { lot, errors } = many ? { errors: [] } : readLotFile(content, plotIds, countryCode);
+  const refuse = lines => { throw new Error([t('lf_failed', file.name), ...lines.slice(0, 15).map(l => `• ${l}`), ...(lines.length > 15 ? [t('lf_more', lines.length - 15)] : [])].join('\n')); };
+  if (many?.errors.length) refuse(many.errors.map(({ ref, error: [k, ...a] }) => `${ref ? `${ref} – ` : ''}${t(k, ...a)}`));
+  if (errors.length) refuse(errors.map(([k, ...a]) => t(k, ...a)));
+  const before = many ? many.lots.filter(l => trace.lots.some(x => x.fileRef === l.fileRef)).map(l => l.fileRef) : [];
+  if (before.length) refuse([t('lf_before', before.length, before.slice(0, 10).join(', ') + (before.length > 10 ? '…' : ''))]);
   // The fingerprint lets anyone prove later which file the lot came from.
   const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
-  trace.editing = { ...lot, file: file.name.slice(0, 200), fileHash: digest };
+  trace.editing = { ...(many ? { lots: many.lots } : lot), file: file.name.slice(0, 200), fileHash: digest };
   drawTrace();
-  $('lot').querySelector('.primary').scrollIntoView({ block: 'nearest' });
+  if (!many) $('lot').querySelector('.primary').scrollIntoView({ block: 'nearest' });
 });
 $('lot-template').onclick = () => {
   const blob = new Blob([lotTemplate(state.plots.map(f => ({ code: f.properties.plotCode, kg: f.properties.harvestKg })))], { type: 'text/csv' });
@@ -209,5 +241,15 @@ $('lot-template').onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
+$('check-all').onclick = traced(async () => {
+  $('check-all').disabled = true;
+  try {
+    const r = await api(`/projects/${state.project.id}/lots/check`, {});
+    await loadLots();
+    toast(t('checkedAll', r.passed, r.blocked));
+    if (r.failed.length) traceSay(t('checkFailed', r.failed.join(', ')));
+  } finally { $('check-all').disabled = false; }
+});
+$('lots-find').oninput = drawLots;
 $('to-dash').onclick = () => { traceSay(''); trace.lot = null; trace.editing = null; drawTrace(); };
 $('new-lot').onclick = () => { traceSay(''); trace.editing = 'new'; drawTrace(); $('lot').querySelector('input').focus(); };

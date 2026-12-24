@@ -101,3 +101,6 @@ dialog::backdrop { background:#10231c88 } #user-dialog { width:min(560px,94vw); 
   .cards .story { grid-area:4/1 } .cards .chart,.cards .picture-area { grid-area:4/2/auto/-1; margin-top:0 }
 }
 @container board (max-width:780px) { .cards { grid-template-columns:minmax(0,1fr) } }
+
+/* files with many lots */
+#check-all { width:100%; margin:4px 0 10px } #lots-find { width:100%; margin-bottom:4px } .bulk td,.bulk th { text-align:left; padding:7px 16px 7px 0; border-bottom:1px solid var(--line) } .bulk td:nth-child(n+6),.bulk th:nth-child(n+6) { text-align:right }

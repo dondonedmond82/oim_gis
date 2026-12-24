@@ -883,3 +883,52 @@ Object.assign(TEXT.en, {
   "tab_dash_places": "Plots and map",
   "tab_dash_lots": "All lots"
 });
+
+// Files with many lots
+Object.assign(TEXT.fr, {
+  "importLot": "Importer des lots (CSV)",
+  "fileRef": "Référence",
+  "bulkTitle": "{0} lots à importer",
+  "bulkHelp": "Lus dans {0}. Rien n’est encore enregistré : vérifiez la liste, puis importez.",
+  "bulkSum": "{0} lots, {1} au total, {2} parcelles, {3} pays de destination.",
+  "importAll": "Importer les {0} lots",
+  "importedAll": "{0} lots importés.",
+  "checkAll": "Contrôler les {0} lots préparés",
+  "checkedAll": "Contrôle terminé : {0} lots réussis, {1} bloqués.",
+  "checkFailed": "Non contrôlés, à ouvrir un par un : {0}",
+  "lf_noref": "Ligne {0} : référence du lot (lot_ref) absente",
+  "lf_longref": "Ligne {0} : la référence dépasse 60 caractères",
+  "lf_toomany": "{0} lots dans ce fichier : le maximum est {1}.",
+  "lf_more": "… et {0} autre(s) problème(s).",
+  "lf_before": "{0} lot(s) déjà importé(s) dans ce projet : {1}",
+  "refs_exist": "Certains de ces lots ont déjà été importés dans ce projet.",
+  "invalid_lots": "Un fichier contient de 1 à 500 lots.",
+  "a_lots_imported": "Lots importés",
+  "a_lots_checked": "Lots contrôlés ensemble"
+});
+Object.assign(TEXT.en, {
+  "importLot": "Import lots (CSV)",
+  "fileRef": "Reference",
+  "bulkTitle": "{0} lots to import",
+  "bulkHelp": "Read from {0}. Nothing is saved yet: check the list, then import.",
+  "bulkSum": "{0} lots, {1} in total, {2} plots, {3} destination countries.",
+  "importAll": "Import the {0} lots",
+  "importedAll": "{0} lots imported.",
+  "checkAll": "Check the {0} prepared lots",
+  "checkedAll": "Check finished: {0} lots passed, {1} blocked.",
+  "checkFailed": "Not checked, open them one by one: {0}",
+  "lf_noref": "Line {0}: no lot reference (lot_ref)",
+  "lf_longref": "Line {0}: the reference is longer than 60 characters",
+  "lf_toomany": "{0} lots in this file: the maximum is {1}.",
+  "lf_more": "… and {0} more problem(s).",
+  "lf_before": "{0} lot(s) already imported into this project: {1}",
+  "refs_exist": "Some of these lots were already imported into this project.",
+  "invalid_lots": "A file holds 1 to 500 lots.",
+  "a_lots_imported": "Lots imported",
+  "a_lots_checked": "Lots checked together"
+});
+
+TEXT.fr.boxLotNote += ' Le graphique montre les 20 derniers lots.';
+TEXT.en.boxLotNote += ' The chart shows the 20 latest lots.';
+TEXT.fr.heatLotNote = 'Le graphique montre les 20 derniers lots et le nombre de parcelles concernées. Pour les preuves de légalité, 1 signifie qu’elles manquent. Le texte compte tous les lots.';
+TEXT.en.heatLotNote = 'The chart shows the 20 latest lots and the number of plots concerned. For evidence of legality, 1 means it is missing. The text counts all lots.';
