@@ -103,12 +103,21 @@ final class LotStore extends Db {
         advance(id, step, actor, note, extra, store.features(store.project(lot(id).projectId)));
     }
 
-    /** Checks every prepared lot of a project. Each one is saved on its own, so one problem does not stop the others. */
-    ObjectNode checkAll(UUID projectId, String actor) {
+    private static final int CHECK_BATCH = 100;
+
+    /**
+     * Checks the next prepared lots of a project, starting after the lot code given. The answer's "after" is where to
+     * continue, or is absent at the end. Each lot is saved on its own, so one problem does not stop the others.
+     */
+    ObjectNode checkNext(UUID projectId, String actor, String after) {
         ArrayNode features = store.features(store.project(projectId));
-        int passed = 0, blocked = 0;
+        int passed = 0, blocked = 0, seen = 0;
+        String last = null;
         ArrayNode failed = Json.array();
-        for (Lot l : query("SELECT * FROM lot WHERE project_id = ? AND status = 'draft' ORDER BY lot_code", LotStore::lot, projectId)) {
+        for (Lot l : query("SELECT * FROM lot WHERE project_id = ? AND status = 'draft' AND lot_code > ?"
+                + " ORDER BY lot_code LIMIT " + CHECK_BATCH, LotStore::lot, projectId, after)) {
+            last = l.code;
+            seen++;
             try {
                 advance(l.id, "checked", actor, "", Json.object(), features);
                 if (lot(l.id).status.equals("blocked")) blocked++;
@@ -117,7 +126,10 @@ final class LotStore extends Db {
                 failed.add(l.code);
             }
         }
-        return Json.object().put("passed", passed).put("blocked", blocked).set("failed", failed);
+        ObjectNode out = Json.object().put("passed", passed).put("blocked", blocked);
+        if (seen == CHECK_BATCH) out.put("after", last);
+        out.set("failed", failed);
+        return out;
     }
 
     private void advance(UUID id, String step, String actor, String note, ObjectNode extra, ArrayNode features) {

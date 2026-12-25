@@ -22,7 +22,7 @@ import org.oimgis.Web.Access;
 import org.postgresql.ds.PGSimpleDataSource;
 
 public final class App {
-    private static final int MAX_LOTS = 500;
+    private static final int MAX_LOTS = 2000;
     private static final int MAX_PLOTS = 10_000; // Whisp's limit for one asynchronous job
     private static final Set<String> COUNTRIES = Set.of(Locale.getISOCountries());
     private static final Set<String> DECISIONS = Set.of("forest_loss", "no_forest_loss", "unclear");
@@ -121,7 +121,7 @@ public final class App {
                 .get("/api/lots/{id}", trace, c -> json(200, lots.view(c.id)))
                 .post("/api/projects/{id}/lots/import", prepare, "lots_imported", this::importLots)
                 .post("/api/projects/{id}/lots/check", prepare, "lots_checked", c -> {
-                    ObjectNode result = lots.checkAll(c.id, c.user.signature());
+                    ObjectNode result = lots.checkNext(c.id, c.user.signature(), optional(c.body, "after", 40));
                     c.detail = store.project(c.id).name() + ": " + (result.path("passed").asInt() + result.path("blocked").asInt());
                     return json(200, result);
                 })

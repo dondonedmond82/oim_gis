@@ -80,7 +80,7 @@ function readLotFile(text, plotIds, country) {
   return { lot, errors };
 }
 
-const MAX_LOTS = 500;
+const MAX_LOTS = 2000;
 /**
  * A file with a lot_ref column holds many lots: the lines with the same reference make one lot, and its details
  * are needed on the first of them. Returns null when there is no such column (one lot, see readLotFile).

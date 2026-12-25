@@ -71,15 +71,15 @@ test('many lots in one file, lines in any order', () => {
 test('problems name their lot', () => {
   assert.deepEqual(many([`X;${FIRST}`, 'Y;;;;;;;;;;A;5']).errors.map(e => e.ref), Array(7).fill('Y'));
   assert.deepEqual(many([`X;${FIRST}`, ';;;;;;;;;;B;5']).errors, [{ ref: '', error: ['lf_noref', 2] }]);
-  assert.equal(many(Array.from({ length: 501 }, (_, i) => `R${i};${FIRST}`)).errors[0].error[0], 'lf_toomany');
+  assert.equal(many(Array.from({ length: 2001 }, (_, i) => `R${i};${FIRST}`)).errors[0].error[0], 'lf_toomany');
   assert.equal(readLotsFile(`${HEAD}\n${FIRST}`, plots, country), null);
 });
-test('the Ghana file holds 100 lots, without using a plot twice in the same period', () => {
+for (const [count, lotFile, plotFile] of [[100, 'ghana_100_lots', 'ghana_cocoa_sample_plots'], [1000, 'ghana_1000_lots', 'ghana_cocoa_2000_plots']]) test(`${lotFile}: ${count} lots, no plot used twice in the same period`, () => {
   const root = path.join(__dirname, '..');
-  const codes = JSON.parse(fs.readFileSync(path.join(root, 'geojson-file/ghana_cocoa_sample_plots.geojson'))).features.map(f => f.properties.plot_code);
-  const { lots, errors } = readLotsFile(fs.readFileSync(path.join(root, 'lot-files/ghana_100_lots.csv'), 'utf8'), new Map(codes.map(c => [c, c])), c => c);
+  const codes = JSON.parse(fs.readFileSync(path.join(root, `geojson-file/${plotFile}.geojson`))).features.map(f => f.properties.plot_code);
+  const { lots, errors } = readLotsFile(fs.readFileSync(path.join(root, `lot-files/${lotFile}.csv`), 'utf8'), new Map(codes.map(c => [c, c])), c => c);
   assert.deepEqual(errors, []);
-  assert.equal(lots.length, 100);
+  assert.equal(lots.length, count);
   const seen = new Set();
   for (const l of lots) for (const p of l.plots) { const key = `${p.plotId} ${l.harvestFrom}`; assert.ok(!seen.has(key), key); seen.add(key); }
 });

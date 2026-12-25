@@ -25,7 +25,9 @@ function drawLots() {
   $('lots-find').hidden = trace.lots.length <= 10;
   $('lots-find').placeholder = $('lots-find').ariaLabel = t('findLot');
   const shownLots = trace.lots.filter(l => [l.code, l.fileRef, l.buyer, countryName(l.destination), t(`s_${l.status}`)].join(' ').toLowerCase().includes(find));
-  $('lots').replaceChildren(...shownLots.map(l => el('li', {}, el('button', { onclick: () => traced(openLot)(l.id), ariaCurrent: String(trace.lot?.id === l.id) },
+  $('lots-more').hidden = shownLots.length <= 200;
+  $('lots-more').textContent = t('lotsMore', number(shownLots.length, 0));
+  $('lots').replaceChildren(...shownLots.slice(0, 200).map(l => el('li', {}, el('button', { onclick: () => traced(openLot)(l.id), ariaCurrent: String(trace.lot?.id === l.id) },
     el('span', {}, el('b', { textContent: l.code }), el('br'), `${l.fileRef ? `${l.fileRef} · ` : ''}${kg(l.quantityKg)} → ${countryName(l.destination)}`),
     el('span', { className: `status s-${l.status}`, textContent: t(`s_${l.status}`) })))));
   $('no-lots').hidden = trace.lots.length > 0 || !!trace.editing;
@@ -244,11 +246,19 @@ $('lot-template').onclick = () => {
 $('check-all').onclick = traced(async () => {
   $('check-all').disabled = true;
   try {
-    const r = await api(`/projects/${state.project.id}/lots/check`, {});
+    // In steps, so that progress shows and a cut connection loses nothing.
+    const project = state.project, total = trace.lots.filter(l => l.status === 'draft').length, sum = { passed: 0, blocked: 0, failed: [] };
+    let after = '';
+    while (after !== undefined && state.project === project) {
+      $('check-all').textContent = t('checking', sum.passed + sum.blocked + sum.failed.length, total);
+      const r = await api(`/projects/${project.id}/lots/check`, { after });
+      sum.passed += r.passed; sum.blocked += r.blocked; sum.failed.push(...r.failed);
+      after = r.after;
+    }
     await loadLots();
-    toast(t('checkedAll', r.passed, r.blocked));
-    if (r.failed.length) traceSay(t('checkFailed', r.failed.join(', ')));
-  } finally { $('check-all').disabled = false; }
+    toast(t('checkedAll', sum.passed, sum.blocked));
+    if (sum.failed.length) traceSay(t('checkFailed', sum.failed.join(', ')));
+  } finally { $('check-all').disabled = false; drawLots(); }
 });
 $('lots-find').oninput = drawLots;
 $('to-dash').onclick = () => { traceSay(''); trace.lot = null; trace.editing = null; drawTrace(); };

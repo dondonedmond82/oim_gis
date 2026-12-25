@@ -88,7 +88,7 @@ function dashHeat(h) {
     xAxis: axis('', { type: 'category', data: h.lots, splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, rotate: h.lots.length > 10 ? 90 : 40 } }),
     yAxis: axis('', { type: 'category', inverse: true, data: h.findings.map(f => t(f)), splitLine: { show: false }, axisLabel: { color: MUTED, interval: 0, width: 184, overflow: 'break', fontSize: 11 } }),
     visualMap: { min: 0, max: top, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 140, itemWidth: 12, calculable: false, text: [String(top), '0'], inRange: { color: ['#f3f5f4', '#cfe0f7', '#6fa8e8', '#184f95'] } },
-    series: [{ type: 'heatmap', itemStyle: { borderColor: '#fff', borderWidth: 2 }, label: { show: true }, data: h.values.flatMap((row, x) => row.map((v, y) => ({ value: [x, y, v], label: { show: v > 0, color: v > top * .6 ? '#fff' : INK } }))) }]
+    series: [{ type: 'heatmap', itemStyle: { borderColor: '#fff', borderWidth: 2 }, label: { show: true }, data: h.values.flatMap((row, x) => row.map((v, y) => ({ value: [x, y, v], label: { show: v > 0, fontSize: 10, color: v > top * .6 ? '#fff' : INK } }))) }]
   }) : null, [t('lotWord'), ...h.findings.map(f => t(f))], h.values.map((row, i) => [h.lots[i], ...row]), h.findings.length ? t('heatLotNote') : t('heatLotNone'));
   if (h.findings.length) explain('theat', INSIGHTS.theat(dash.data.lots, wording));
 }

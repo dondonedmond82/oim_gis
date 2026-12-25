@@ -902,7 +902,7 @@ Object.assign(TEXT.fr, {
   "lf_more": "… et {0} autre(s) problème(s).",
   "lf_before": "{0} lot(s) déjà importé(s) dans ce projet : {1}",
   "refs_exist": "Certains de ces lots ont déjà été importés dans ce projet.",
-  "invalid_lots": "Un fichier contient de 1 à 500 lots.",
+  "invalid_lots": "Un fichier contient de 1 à 2000 lots.",
   "a_lots_imported": "Lots importés",
   "a_lots_checked": "Lots contrôlés ensemble"
 });
@@ -923,7 +923,7 @@ Object.assign(TEXT.en, {
   "lf_more": "… and {0} more problem(s).",
   "lf_before": "{0} lot(s) already imported into this project: {1}",
   "refs_exist": "Some of these lots were already imported into this project.",
-  "invalid_lots": "A file holds 1 to 500 lots.",
+  "invalid_lots": "A file holds 1 to 2000 lots.",
   "a_lots_imported": "Lots imported",
   "a_lots_checked": "Lots checked together"
 });
@@ -932,3 +932,8 @@ TEXT.fr.boxLotNote += ' Le graphique montre les 20 derniers lots.';
 TEXT.en.boxLotNote += ' The chart shows the 20 latest lots.';
 TEXT.fr.heatLotNote = 'Le graphique montre les 20 derniers lots et le nombre de parcelles concernées. Pour les preuves de légalité, 1 signifie qu’elles manquent. Le texte compte tous les lots.';
 TEXT.en.heatLotNote = 'The chart shows the 20 latest lots and the number of plots concerned. For evidence of legality, 1 means it is missing. The text counts all lots.';
+
+TEXT.fr.checking = 'Contrôle en cours : {0} sur {1}';
+TEXT.en.checking = 'Checking: {0} of {1}';
+TEXT.fr.lotsMore = 'Les 200 premiers sur {0}. Utilisez la recherche pour trouver les autres.';
+TEXT.en.lotsMore = 'The first 200 of {0}. Use the search to find the others.';
